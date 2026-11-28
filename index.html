@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Tamu - Atlas Homestay Batang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen py-8 px-4 font-sans text-slate-800">
+  <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
+    <!-- Header -->
+    <div class="bg-emerald-700 text-white p-6 text-center">
+      <h1 class="text-2xl font-bold tracking-wide">ATLAS HOMESTAY</h1>
+      <p class="text-emerald-100 text-sm mt-1">Kabupaten Batang, Jawa Tengah</p>
+      <div class="mt-3 inline-block bg-emerald-800/70 px-3 py-1 rounded-full text-xs font-medium">
+        Formulir Registrasi Tamu & Check-In Online
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="regForm" class="p-6 space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">Nama Lengkap Tamu (Sesuai KTP/SIM) *</label>
+        <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">NIK / No. Identitas *</label>
+          <input type="text" id="nik" required placeholder="16 digit NIK"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">No. WhatsApp / HP *</label>
+          <input type="tel" id="telepon" required placeholder="Contoh: 081234567890"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-1">Alamat Domisili *</label>
+        <input type="text" id="alamat" required placeholder="Kota / Kabupaten asal"
+          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Tanggal Check-In *</label>
+          <input type="date" id="checkin" required
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Durasi Menginap (Malam) *</label>
+          <input type="number" id="malam" min="1" value="1" required
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-1">Pilihan Tipe Kamar *</label>
+        <select id="kamar" required
+          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <!-- Contoh harga kamar (bisa diubah kapan saja) -->
+          <option value="Standard Room|150000">Standard Room — Rp 150.000 / malam</option>
+          <option value="Deluxe Room|225000">Deluxe Room — Rp 225.000 / malam</option>
+          <option value="Family Room|300000">Family Room — Rp 300.000 / malam</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Metode Pembayaran *</label>
+          <select id="pembayaran" required
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="Tunai (Cash)">Tunai (Cash)</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Status Pembayaran *</label>
+          <select id="statusBayar" required
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="LUNAS">LUNAS</option>
+            <option value="DP / BELUM LUNAS">DP / BELUM LUNAS</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ringkasan Biaya -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex justify-between items-center">
+        <div>
+          <p class="text-xs text-emerald-700 font-medium">Estimasi Total Tagihan</p>
+          <p id="rincianText" class="text-xs text-slate-600">1 malam x Rp 150.000</p>
+        </div>
+        <p id="totalHarga" class="text-xl font-bold text-emerald-800">Rp 150.000</p>
+      </div>
+
+      <button type="submit" id="btnSubmit"
+        class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow transition duration-150">
+        Simpan Registrasi & Terbitkan E-Kwitansi
+      </button>
+
+      <div class="text-center pt-2">
+        <a href="admin.html" class="text-xs text-slate-400 hover:text-emerald-700 underline">Login Resepsionis / Admin</a>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu6KwNg7bY192Hhby7-7ERH7JVHmToUjo",
+      authDomain: "atlas-homestay-batang.firebaseapp.com",
+      projectId: "atlas-homestay-batang",
+      storageBucket: "atlas-homestay-batang.firebasestorage.app",
+      messagingSenderId: "142982272572",
+      appId: "1:142982272572:web:6c9ed034b1cbbc39759539",
+      measurementId: "G-TXC6SGNG8Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Set tanggal hari ini secara default
+    document.getElementById("checkin").valueAsDate = new Date();
+
+    const kamarEl = document.getElementById("kamar");
+    const malamEl = document.getElementById("malam");
+    const totalEl = document.getElementById("totalHarga");
+    const rincianEl = document.getElementById("rincianText");
+
+    function hitungTotal() {
+      const [namaKamar, hargaStr] = kamarEl.value.split("|");
+      const harga = parseInt(hargaStr, 10);
+      const malam = Math.max(1, parseInt(malamEl.value || "1", 10));
+      const total = harga * malam;
+      rincianEl.textContent = `${malam} malam x Rp ${harga.toLocaleString("id-ID")}`;
+      totalEl.textContent = `Rp ${total.toLocaleString("id-ID")}`;
+      return { namaKamar, harga, malam, total };
+    }
+
+    kamarEl.addEventListener("change", hitungTotal);
+    malamEl.addEventListener("input", hitungTotal);
+
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan data...";
+
+      try {
+        const { namaKamar, harga, malam, total } = hitungTotal();
+        const noKwitansi = "INV-" + Date.now().toString().slice(-6);
+
+        const docRef = await addDoc(collection(db, "registrasi_tamu"), {
+          noKwitansi,
+          nama: document.getElementById("nama").value.trim(),
+          nik: document.getElementById("nik").value.trim(),
+          telepon: document.getElementById("telepon").value.trim(),
+          alamat: document.getElementById("alamat").value.trim(),
+          checkin: document.getElementById("checkin").value,
+          malam,
+          tipeKamar: namaKamar,
+          hargaPerMalam: harga,
+          totalBiaya: total,
+          metodeBayar: document.getElementById("pembayaran").value,
+          statusBayar: document.getElementById("statusBayar").value,
+          createdAt: serverTimestamp()
+        });
+
+        window.location.href = `kwitansi.html?id=${docRef.id}`;
+      } catch (err) {
+        alert("Gagal menyimpan data: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Simpan Registrasi & Terbitkan E-Kwitansi";
+      }
+    });
+  </script>
+</body>
+</html>

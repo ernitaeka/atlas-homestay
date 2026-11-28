@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Kwitansi - Atlas Homestay Batang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .receipt-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen py-8 px-4 font-sans text-slate-800">
+  <div id="loading" class="text-center py-20 text-slate-500">Memuat data e-kwitansi...</div>
+
+  <div id="receiptContainer" class="hidden max-w-lg mx-auto">
+    <div class="receipt-card bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <!-- Kop Kwitansi -->
+      <div class="bg-emerald-700 text-white p-6 flex justify-between items-center">
+        <div>
+          <h1 class="text-xl font-bold tracking-wide">ATLAS HOMESTAY</h1>
+          <p class="text-xs text-emerald-100">Kabupaten Batang, Jawa Tengah</p>
+        </div>
+        <div class="text-right">
+          <span class="bg-white text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">E-RECEIPT</span>
+          <p id="noKwitansi" class="text-xs text-emerald-100 mt-1 font-mono">#INV-000000</p>
+        </div>
+      </div>
+
+      <!-- Detail Transaksi -->
+      <div class="p-6 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+          <span class="text-xs text-slate-500 uppercase font-semibold">Status Pembayaran</span>
+          <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">LUNAS</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-y-2.5 text-sm">
+          <span class="text-slate-500">Nama Tamu</span>
+          <span id="namaTamu" class="font-semibold text-right">-</span>
+
+          <span class="text-slate-500">NIK / Identitas</span>
+          <span id="nikTamu" class="font-medium text-right">-</span>
+
+          <span class="text-slate-500">No. WhatsApp</span>
+          <span id="waTamu" class="font-medium text-right">-</span>
+
+          <span class="text-slate-500">Alamat</span>
+          <span id="alamatTamu" class="font-medium text-right">-</span>
+
+          <span class="text-slate-500">Tanggal Check-In</span>
+          <span id="tglCheckin" class="font-medium text-right">-</span>
+
+          <span class="text-slate-500">Tipe Kamar</span>
+          <span id="tipeKamar" class="font-semibold text-right">-</span>
+
+          <span class="text-slate-500">Durasi & Tarif</span>
+          <span id="rincianTarif" class="font-medium text-right">-</span>
+
+          <span class="text-slate-500">Metode Bayar</span>
+          <span id="metodeBayar" class="font-medium text-right">-</span>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-between items-center mt-4">
+          <span class="font-semibold text-slate-700">Total Dibayarkan</span>
+          <span id="totalBayar" class="text-xl font-bold text-emerald-700">Rp 0</span>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 pt-2">
+          Terima kasih telah menginap di Atlas Homestay Batang. Simpan bukti pembayaran elektronik ini sebagai tanda terima yang sah.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="no-print mt-5 grid grid-cols-2 gap-3">
+      <button onclick="window.print()"
+        class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow">
+        Cetak / Simpan PDF
+      </button>
+      <a id="btnWa" target="_blank"
+        class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow text-center">
+        Kirim via WhatsApp
+      </a>
+    </div>
+    <div class="no-print text-center mt-4">
+      <a href="index.html" class="text-sm text-emerald-700 font-medium hover:underline">← Kembali ke Halaman Registrasi</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu6KwNg7bY192Hhby7-7ERH7JVHmToUjo",
+      authDomain: "atlas-homestay-batang.firebaseapp.com",
+      projectId: "atlas-homestay-batang",
+      storageBucket: "atlas-homestay-batang.firebasestorage.app",
+      messagingSenderId: "142982272572",
+      appId: "1:142982272572:web:6c9ed034b1cbbc39759539",
+      measurementId: "G-TXC6SGNG8Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    async function loadReceipt() {
+      if (!id) {
+        document.getElementById("loading").textContent = "ID Kwitansi tidak ditemukan.";
+        return;
+      }
+
+      const snap = await getDoc(doc(db, "registrasi_tamu", id));
+      if (!snap.exists()) {
+        document.getElementById("loading").textContent = "Data kwitansi tidak ditemukan di database.";
+        return;
+      }
+
+      const d = snap.data();
+      document.getElementById("noKwitansi").textContent = `#${d.noKwitansi}`;
+      document.getElementById("namaTamu").textContent = d.nama;
+      document.getElementById("nikTamu").textContent = d.nik;
+      document.getElementById("waTamu").textContent = d.telepon;
+      document.getElementById("alamatTamu").textContent = d.alamat;
+      document.getElementById("tglCheckin").textContent = d.checkin;
+      document.getElementById("tipeKamar").textContent = d.tipeKamar;
+      document.getElementById("rincianTarif").textContent = `${d.malam} malam x Rp ${d.hargaPerMalam.toLocaleString("id-ID")}`;
+      document.getElementById("metodeBayar").textContent = d.metodeBayar;
+      document.getElementById("totalBayar").textContent = `Rp ${d.totalBiaya.toLocaleString("id-ID")}`;
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = d.statusBayar;
+      if (d.statusBayar !== "LUNAS") {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+      }
+
+      // Format nomor WA untuk link kirim bukti
+      let hp = d.telepon.replace(/\D/g, "");
+      if (hp.startsWith("0")) hp = "62" + hp.slice(1);
+      const pesan = encodeURIComponent(
+        `Halo Kak *${d.nama}*,\nBerikut E-Kwitansi menginap di *Atlas Homestay Batang*:\n\n` +
+        `No. Kwitansi: *${d.noKwitansi}*\n` +
+        `Check-In: ${d.checkin} (${d.malam} malam)\n` +
+        `Kamar: ${d.tipeKamar}\n` +
+        `Total: *Rp ${d.totalBiaya.toLocaleString("id-ID")}* (${d.statusBayar})\n\n` +
+        `Link Kwitansi Digital: ${window.location.href}\nTerima kasih!`
+      );
+      document.getElementById("btnWa").href = `https://wa.me/${hp}?text=${pesan}`;
+
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("receiptContainer").classList.remove("hidden");
+    }
+
+    loadReceipt();
+  </script>
+</body>
+</html>

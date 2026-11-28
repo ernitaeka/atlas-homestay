@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Atlas Homestay Batang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800">
+  <!-- Layar Kunci PIN -->
+  <div id="loginBox" class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full border border-slate-200 text-center">
+      <h1 class="text-xl font-bold text-emerald-800">ADMIN ATLAS HOMESTAY</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-6">Masukkan PIN Resepsionis / Owner</p>
+      <input type="password" id="pinInput" maxlength="6" placeholder="••••"
+        class="w-full text-center text-2xl tracking-widest py-2.5 border border-slate-300 rounded-xl mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <button id="btnLogin"
+        class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-xl">
+        Buka Dashboard
+      </button>
+      <a href="index.html" class="block mt-4 text-xs text-slate-400 hover:text-emerald-700">← Kembali ke Form Tamu</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Utama -->
+  <div id="dashboard" class="hidden max-w-6xl mx-auto py-8 px-4">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800">Rekap Tamu & E-Kwitansi</h1>
+        <p class="text-sm text-slate-500">Atlas Homestay Batang — Data Real-Time</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="index.html" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+          + Input Tamu Baru
+        </a>
+        <button id="btnExport" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+          Download Excel (CSV)
+        </button>
+      </div>
+    </div>
+
+    <!-- Kartu Ringkasan -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500 font-semibold uppercase">Total Transaksi Tamu</p>
+        <p id="statTamu" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+      </div>
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500 font-semibold uppercase">Total Pendapatan (Lunas)</p>
+        <p id="statOmzet" class="text-2xl font-bold text-emerald-700 mt-1">Rp 0</p>
+      </div>
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500 font-semibold uppercase">Belum Lunas / DP</p>
+        <p id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Tabel Data -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+            <th class="p-3.5">No. Inv</th>
+            <th class="p-3.5">Nama Tamu</th>
+            <th class="p-3.5">Check-In</th>
+            <th class="p-3.5">Kamar</th>
+            <th class="p-3.5">Total</th>
+            <th class="p-3.5">Status</th>
+            <th class="p-3.5 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-slate-100">
+          <tr><td colspan="7" class="p-6 text-center text-slate-400">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const PIN_ADMIN = "1234";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu6KwNg7bY192Hhby7-7ERH7JVHmToUjo",
+      authDomain: "atlas-homestay-batang.firebaseapp.com",
+      projectId: "atlas-homestay-batang",
+      storageBucket: "atlas-homestay-batang.firebasestorage.app",
+      messagingSenderId: "142982272572",
+      appId: "1:142982272572:web:6c9ed034b1cbbc39759539",
+      measurementId: "G-TXC6SGNG8Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let allRows = [];
+
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      if (document.getElementById("pinInput").value === PIN_ADMIN) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        mulaiPantauData();
+      } else {
+        alert("PIN salah!");
+      }
+    });
+
+    function mulaiPantauData() {
+      const q = query(collection(db, "registrasi_tamu"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        allRows = [];
+        let omzet = 0;
+        let pending = 0;
+
+        if (snapshot.empty) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada data tamu terdaftar.</td></tr>`;
+        }
+
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          const id = docSnap.id;
+          allRows.push(d);
+
+          if (d.statusBayar === "LUNAS") omzet += d.totalBiaya;
+          else pending++;
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="p-3.5 font-mono text-xs font-semibold">${d.noKwitansi}</td>
+            <td class="p-3.5">
+              <div class="font-semibold">${d.nama}</div>
+              <div class="text-xs text-slate-400">${d.telepon} • ${d.alamat}</div>
+            </td>
+            <td class="p-3.5">${d.checkin} (${d.malam} mlm)</td>
+            <td class="p-3.5">${d.tipeKamar}</td>
+            <td class="p-3.5 font-semibold">Rp ${d.totalBiaya.toLocaleString("id-ID")}</td>
+            <td class="p-3.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${d.statusBayar === "LUNAS" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                ${d.statusBayar}
+              </span>
+            </td>
+            <td class="p-3.5 text-center space-x-1">
+              <a href="kwitansi.html?id=${id}" target="_blank" class="inline-block bg-emerald-600 text-white text-xs px-2.5 py-1 rounded hover:bg-emerald-700">Kwitansi</a>
+              ${d.statusBayar !== "LUNAS" ? `<button data-lunas="${id}" class="bg-blue-600 text-white text-xs px-2.5 py-1 rounded hover:bg-blue-700">Lunaskan</button>` : ""}
+              <button data-hapus="${id}" class="bg-rose-600 text-white text-xs px-2.5 py-1 rounded hover:bg-rose-700">Hapus</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("statTamu").textContent = snapshot.size;
+        document.getElementById("statOmzet").textContent = `Rp ${omzet.toLocaleString("id-ID")}`;
+        document.getElementById("statPending").textContent = pending;
+
+        // Event tombol lunaskan & hapus
+        document.querySelectorAll("[data-lunas]").forEach(btn => {
+          btn.onclick = async () => {
+            await updateDoc(doc(db, "registrasi_tamu", btn.dataset.lunas), { statusBayar: "LUNAS" });
+          };
+        });
+        document.querySelectorAll("[data-hapus]").forEach(btn => {
+          btn.onclick = async () => {
+            if (confirm("Hapus data tamu ini?")) {
+              await deleteDoc(doc(db, "registrasi_tamu", btn.dataset.hapus));
+            }
+          };
+        });
+      });
+    }
+
+    // Export CSV untuk laporan Owner
+    document.getElementById("btnExport").addEventListener("click", () => {
+      let csv = "No Kwitansi,Nama,NIK,WhatsApp,Alamat,Check-In,Malam,Kamar,Total Biaya,Metode,Status\n";
+      allRows.forEach(r => {
+        csv += `"${r.noKwitansi}","${r.nama}","${r.nik}","${r.telepon}","${r.alamat}","${r.checkin}",${r.malam},"${r.tipeKamar}",${r.totalBiaya},"${r.metodeBayar}","${r.statusBayar}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_Atlas_Homestay_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
