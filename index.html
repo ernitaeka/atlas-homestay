@@ -5,105 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registrasi Tamu - Atlas Homestay Batang</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .modern-bg {
+      background-color: #fbfcfe;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(125, 211, 252, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(254, 205, 211, 0.42) 0px, transparent 48%),
+        radial-gradient(at 95% 95%, rgba(186, 230, 253, 0.38) 0px, transparent 50%),
+        radial-gradient(at 5% 90%, rgba(253, 164, 175, 0.28) 0px, transparent 45%),
+        radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .header-glass-overlay {
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 38.5%),
+        linear-gradient(235deg, rgba(254, 205, 211, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 42.5%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.25) 0%, transparent 65%);
+    }
+  </style>
 </head>
-<body class="bg-slate-100 min-h-screen py-8 px-4 font-sans text-slate-800">
-  <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
-    <!-- Header -->
-    <div class="bg-emerald-700 text-white p-6 text-center">
-      <h1 class="text-2xl font-bold tracking-wide">ATLAS HOMESTAY</h1>
-      <p class="text-emerald-100 text-sm mt-1">Kabupaten Batang, Jawa Tengah</p>
-      <div class="mt-3 inline-block bg-emerald-800/70 px-3 py-1 rounded-full text-xs font-medium">
-        Formulir Registrasi Tamu & Check-In Online
+<body class="modern-bg min-h-screen py-8 px-4 font-sans text-slate-700">
+
+  <div class="max-w-lg mx-auto bg-white/95 backdrop-blur-md rounded-[28px] shadow-[0_20px_50px_rgba(14,116,144,0.10)] overflow-hidden border border-white">
+    
+    <!-- Header dengan Logo di Tengah Atas -->
+    <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#2563EB] text-white pt-8 pb-14 px-6 text-center overflow-hidden">
+      <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
+      <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full border border-rose-200/20 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Logo Tengah Atas -->
+        <div class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3.5 flex items-center justify-center overflow-hidden">
+          <img src="c:\Users\advan\Downloads\AtlasHomestayBatang\atlas-removebg.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
+            class="w-full h-full object-contain rounded-full" />
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide drop-shadow-sm">ATLAS HOMESTAY</h1>
+        
+        <div class="mt-2.5 space-y-1 text-white text-xs sm:text-sm">
+          <p class="inline-flex items-center justify-center gap-1.5 font-medium">
+            <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2" />
+            </svg>
+            <span>JL. Blimbing VI/21 Pasekaran Batang</span>
+          </p>
+          <div>
+            <p class="inline-flex items-center justify-center gap-1.5 text-sky-50 font-medium">
+              <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>0856-4266-2044</span>
+            </p>
+          </div>
+        </div>
+        
+        <div class="mt-4 inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/30 px-4 py-1.5 rounded-full text-xs font-medium text-white shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-rose-300"></span>
+          Formulir Registrasi Tamu & Check-In Online
+        </div>
+      </div>
+
+      <div class="absolute -bottom-px left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+        <svg class="relative block w-full h-9" viewBox="0 0 600 60" preserveAspectRatio="none">
+          <path d="M0,12 Q300,62 600,12 L600,60 L0,60 Z" fill="#FDA4AF" fill-opacity="0.75"></path>
+          <path d="M0,18 Q300,66 600,18 L600,60 L0,60 Z" fill="#FFFFFF"></path>
+        </svg>
       </div>
     </div>
 
     <!-- Form -->
-    <form id="regForm" class="p-6 space-y-4">
+    <form id="regForm" class="px-6 pb-7 pt-3 space-y-4 bg-white">
       <div>
-        <label class="block text-sm font-semibold mb-1">Nama Lengkap Tamu (Sesuai KTP/SIM) *</label>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Tamu (Sesuai KTP/SIM) <span class="text-rose-500">*</span></label>
         <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
-          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-semibold mb-1">NIK / No. Identitas *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">NIK / No. Identitas <span class="text-rose-500">*</span></label>
           <input type="text" id="nik" required placeholder="16 digit NIK"
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">No. WhatsApp / HP *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">No. WhatsApp / HP <span class="text-rose-500">*</span></label>
           <input type="tel" id="telepon" required placeholder="Contoh: 081234567890"
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
         </div>
       </div>
 
       <div>
-        <label class="block text-sm font-semibold mb-1">Alamat Domisili *</label>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Domisili <span class="text-rose-500">*</span></label>
         <input type="text" id="alamat" required placeholder="Kota / Kabupaten asal"
-          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-semibold mb-1">Tanggal Check-In *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Tanggal Check-In <span class="text-rose-500">*</span></label>
           <input type="date" id="checkin" required
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">Durasi Menginap (Malam) *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Durasi Menginap (Hari) <span class="text-rose-500">*</span></label>
           <input type="number" id="malam" min="1" value="1" required
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition" />
         </div>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold mb-1">Pilihan Tipe Kamar *</label>
-        <select id="kamar" required
-          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
-          <!-- Contoh harga kamar (bisa diubah kapan saja) -->
-          <option value="Standard Room|150000">Standard Room — Rp 150.000 / malam</option>
-          <option value="Deluxe Room|225000">Deluxe Room — Rp 225.000 / malam</option>
-          <option value="Family Room|300000">Family Room — Rp 300.000 / malam</option>
-        </select>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-semibold mb-1">Metode Pembayaran *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Jumlah Kamar (Maks. 3) <span class="text-rose-500">*</span></label>
+          <select id="jumlahKamar" required
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition">
+            <option value="1">1 Kamar (Rp 200.000/hari)</option>
+            <option value="2">2 Kamar (Rp 400.000/hari)</option>
+            <option value="3">3 Kamar (Rp 600.000/hari)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Tambah Extrabed (0–5)</label>
+          <select id="extrabed" required
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition">
+            <option value="0">0 Extrabed (Tanpa Tambahan)</option>
+            <option value="1">1 Extrabed (Rp 50.000/hari)</option>
+            <option value="2">2 Extrabed (Rp 100.000/hari)</option>
+            <option value="3">3 Extrabed (Rp 150.000/hari)</option>
+            <option value="4">4 Extrabed (Rp 200.000/hari)</option>
+            <option value="5">5 Extrabed (Rp 250.000/hari)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Metode Pembayaran <span class="text-rose-500">*</span></label>
           <select id="pembayaran" required
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition">
             <option value="Tunai (Cash)">Tunai (Cash)</option>
             <option value="Transfer Bank">Transfer Bank</option>
             <option value="QRIS">QRIS</option>
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">Status Pembayaran *</label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Status Pembayaran <span class="text-rose-500">*</span></label>
           <select id="statusBayar" required
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            class="w-full px-3.5 py-2.5 border border-slate-200/90 rounded-xl bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition">
             <option value="LUNAS">LUNAS</option>
             <option value="DP / BELUM LUNAS">DP / BELUM LUNAS</option>
           </select>
         </div>
       </div>
 
-      <!-- Ringkasan Biaya -->
-      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex justify-between items-center">
-        <div>
-          <p class="text-xs text-emerald-700 font-medium">Estimasi Total Tagihan</p>
-          <p id="rincianText" class="text-xs text-slate-600">1 malam x Rp 150.000</p>
+      <!-- Kolom Nominal DP Auto-Format Rupiah -->
+      <div id="dpContainer" class="hidden bg-rose-50/70 border border-rose-200/90 rounded-2xl p-4 space-y-2 transition">
+        <label class="block text-sm font-semibold text-rose-800">Nominal DP yang Dibayarkan Sekarang <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 select-none">Rp</span>
+          <input type="text" id="nominalDp" inputmode="numeric" autocomplete="off" placeholder="Contoh: 100.000"
+            class="w-full pl-10 pr-3.5 py-2.5 border border-rose-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 transition font-bold text-slate-800" />
         </div>
-        <p id="totalHarga" class="text-xl font-bold text-emerald-800">Rp 150.000</p>
+        <p class="text-[11px] text-rose-600">Boleh ketik angka biasa maupun pakai titik (titik ribuan diatur otomatis oleh sistem).</p>
+      </div>
+
+      <!-- Ringkasan Biaya -->
+      <div class="bg-gradient-to-r from-sky-50/90 via-white to-rose-50/70 border border-sky-200/80 rounded-2xl p-4 relative overflow-hidden space-y-2">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-sky-500 to-rose-400"></div>
+        <div class="flex justify-between items-center gap-3 pl-1.5">
+          <div>
+            <p class="text-xs text-sky-700 font-semibold">Total Tagihan Menginap</p>
+            <p id="rincianText" class="text-xs text-slate-500 mt-0.5 leading-relaxed">(1 kamar x Rp 200.000) x 1 hari</p>
+          </div>
+          <p id="totalHarga" class="text-xl font-bold text-sky-700 whitespace-nowrap">Rp 200.000</p>
+        </div>
+
+        <div id="ringkasanDp" class="hidden pl-1.5 pt-2 border-t border-sky-200/60 space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Sudah Dibayar (DP)</span>
+            <span id="teksDp" class="font-semibold text-sky-700">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-rose-700 font-bold">
+            <span>Sisa Pelunasan</span>
+            <span id="teksSisa">Rp 200.000</span>
+          </div>
+        </div>
       </div>
 
       <button type="submit" id="btnSubmit"
-        class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow transition duration-150">
+        class="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-sky-500/25 transition duration-150">
         Simpan Registrasi & Terbitkan E-Kwitansi
       </button>
 
-      <div class="text-center pt-2">
-        <a href="admin.html" class="text-xs text-slate-400 hover:text-emerald-700 underline">Login Resepsionis / Admin</a>
+      <div class="text-center pt-1">
+        <a href="admin.html" class="text-xs text-slate-400 hover:text-rose-500 underline transition">Login Resepsionis / Admin</a>
       </div>
     </form>
   </div>
@@ -125,26 +222,87 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Set tanggal hari ini secara default
     document.getElementById("checkin").valueAsDate = new Date();
 
-    const kamarEl = document.getElementById("kamar");
+    const HARGA_KAMAR = 200000;
+    const HARGA_EXTRABED = 50000;
+
+    const jumlahKamarEl = document.getElementById("jumlahKamar");
+    const extrabedEl = document.getElementById("extrabed");
     const malamEl = document.getElementById("malam");
+    const statusBayarEl = document.getElementById("statusBayar");
+    const dpContainerEl = document.getElementById("dpContainer");
+    const nominalDpEl = document.getElementById("nominalDp");
+    const ringkasanDpEl = document.getElementById("ringkasanDp");
+    const teksDpEl = document.getElementById("teksDp");
+    const teksSisaEl = document.getElementById("teksSisa");
     const totalEl = document.getElementById("totalHarga");
     const rincianEl = document.getElementById("rincianText");
 
-    function hitungTotal() {
-      const [namaKamar, hargaStr] = kamarEl.value.split("|");
-      const harga = parseInt(hargaStr, 10);
-      const malam = Math.max(1, parseInt(malamEl.value || "1", 10));
-      const total = harga * malam;
-      rincianEl.textContent = `${malam} malam x Rp ${harga.toLocaleString("id-ID")}`;
-      totalEl.textContent = `Rp ${total.toLocaleString("id-ID")}`;
-      return { namaKamar, harga, malam, total };
+    function ambilAngkaMurni(teks) {
+      const hanyaDigit = String(teks || "").replace(/\D/g, "");
+      return hanyaDigit ? parseInt(hanyaDigit, 10) : 0;
     }
 
-    kamarEl.addEventListener("change", hitungTotal);
+    function hitungTotal() {
+      const jmlKamar = parseInt(jumlahKamarEl.value, 10);
+      const jmlExtrabed = parseInt(extrabedEl.value, 10);
+      const malam = Math.max(1, parseInt(malamEl.value || "1", 10));
+
+      const hargaPerMalam = (jmlKamar * HARGA_KAMAR) + (jmlExtrabed * HARGA_EXTRABED);
+      const total = hargaPerMalam * malam;
+      const isDp = statusBayarEl.value !== "LUNAS";
+
+      let jumlahDibayar = total;
+      let sisaBayar = 0;
+
+      if (isDp) {
+        dpContainerEl.classList.remove("hidden");
+        ringkasanDpEl.classList.remove("hidden");
+        nominalDpEl.required = true;
+
+        const rawAngka = ambilAngkaMurni(nominalDpEl.value);
+        jumlahDibayar = Math.min(rawAngka, total);
+        sisaBayar = Math.max(0, total - jumlahDibayar);
+
+        nominalDpEl.value = jumlahDibayar > 0 ? jumlahDibayar.toLocaleString("id-ID") : "";
+
+        teksDpEl.textContent = `Rp ${jumlahDibayar.toLocaleString("id-ID")}`;
+        teksSisaEl.textContent = `Rp ${sisaBayar.toLocaleString("id-ID")}`;
+      } else {
+        dpContainerEl.classList.add("hidden");
+        ringkasanDpEl.classList.add("hidden");
+        nominalDpEl.required = false;
+      }
+
+      const keteranganPesanan = jmlExtrabed > 0
+        ? `${jmlKamar} Kamar + ${jmlExtrabed} Extrabed`
+        : `${jmlKamar} Kamar`;
+
+      const detailRincian = jmlExtrabed > 0
+        ? `(${jmlKamar} kamar x Rp 200.000 + ${jmlExtrabed} extrabed x Rp 50.000) x ${malam} hari`
+        : `(${jmlKamar} kamar x Rp 200.000) x ${malam} hari`;
+
+      rincianEl.textContent = detailRincian;
+      totalEl.textContent = `Rp ${total.toLocaleString("id-ID")}`;
+
+      return {
+        keteranganPesanan,
+        jmlKamar,
+        jmlExtrabed,
+        hargaPerMalam,
+        malam,
+        total,
+        jumlahDibayar,
+        sisaBayar
+      };
+    }
+
+    jumlahKamarEl.addEventListener("change", hitungTotal);
+    extrabedEl.addEventListener("change", hitungTotal);
     malamEl.addEventListener("input", hitungTotal);
+    statusBayarEl.addEventListener("change", hitungTotal);
+    nominalDpEl.addEventListener("input", hitungTotal);
 
     document.getElementById("regForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -153,7 +311,17 @@
       btn.textContent = "Menyimpan data...";
 
       try {
-        const { namaKamar, harga, malam, total } = hitungTotal();
+        const {
+          keteranganPesanan,
+          jmlKamar,
+          jmlExtrabed,
+          hargaPerMalam,
+          malam,
+          total,
+          jumlahDibayar,
+          sisaBayar
+        } = hitungTotal();
+
         const noKwitansi = "INV-" + Date.now().toString().slice(-6);
 
         const docRef = await addDoc(collection(db, "registrasi_tamu"), {
@@ -164,11 +332,15 @@
           alamat: document.getElementById("alamat").value.trim(),
           checkin: document.getElementById("checkin").value,
           malam,
-          tipeKamar: namaKamar,
-          hargaPerMalam: harga,
+          jumlahKamar: jmlKamar,
+          jumlahExtrabed: jmlExtrabed,
+          tipeKamar: keteranganPesanan,
+          hargaPerMalam,
           totalBiaya: total,
+          jumlahDibayar,
+          sisaBayar,
           metodeBayar: document.getElementById("pembayaran").value,
-          statusBayar: document.getElementById("statusBayar").value,
+          statusBayar: statusBayarEl.value,
           createdAt: serverTimestamp()
         });
 

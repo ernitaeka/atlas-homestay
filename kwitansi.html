@@ -6,70 +6,185 @@
   <title>E-Kwitansi - Atlas Homestay Batang</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    .modern-bg {
+      background-color: #f3f6fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(125, 211, 252, 0.38) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(254, 205, 211, 0.45) 0px, transparent 48%),
+        radial-gradient(at 95% 95%, rgba(186, 230, 253, 0.40) 0px, transparent 50%),
+        radial-gradient(at 5% 90%, rgba(253, 164, 175, 0.30) 0px, transparent 45%),
+        radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .header-glass-overlay {
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 38.5%),
+        linear-gradient(235deg, rgba(254, 205, 211, 0.25) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 42.5%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%);
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; padding: 0 !important; }
-      .receipt-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      body { background: white !important; padding: 0 !important; background-image: none !important; }
+      .receipt-card { box-shadow: none !important; border: 1.5px solid #94a3b8 !important; }
+      .ticket-notch { background: white !important; border-color: #94a3b8 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 min-h-screen py-8 px-4 font-sans text-slate-800">
-  <div id="loading" class="text-center py-20 text-slate-500">Memuat data e-kwitansi...</div>
+<body class="modern-bg min-h-screen py-8 px-4 font-sans text-slate-700">
+  <div id="loading" class="text-center py-24">
+    <div class="inline-flex items-center gap-2.5 bg-white px-5 py-3 rounded-full shadow-md border border-sky-200 text-sm font-semibold text-sky-700">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping"></span>
+      Memuat data e-kwitansi...
+    </div>
+  </div>
 
   <div id="receiptContainer" class="hidden max-w-lg mx-auto">
-    <div class="receipt-card bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-      <!-- Kop Kwitansi -->
-      <div class="bg-emerald-700 text-white p-6 flex justify-between items-center">
-        <div>
-          <h1 class="text-xl font-bold tracking-wide">ATLAS HOMESTAY</h1>
-          <p class="text-xs text-emerald-100">Kabupaten Batang, Jawa Tengah</p>
+    <div class="receipt-card bg-white rounded-[28px] shadow-[0_22px_55px_rgba(14,116,144,0.16)] border-2 border-sky-100 overflow-hidden">
+      
+      <!-- Kop Kwitansi (Logo Tengah Atas) -->
+      <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#1D4ED8] text-white pt-8 pb-13 px-6 text-center overflow-hidden">
+        <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
+        <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <div id="logoWrapper" class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
+            <img id="logoImg" src="c:\Users\advan\Downloads\AtlasHomestayBatang\atlas-removebg.png" alt="Logo Atlas Homestay"
+              class="w-full h-full object-contain rounded-full" />
+          </div>
+
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide leading-tight drop-shadow-sm">ATLAS HOMESTAY</h1>
+          
+          <div class="mt-2 space-y-1 text-xs sm:text-sm text-sky-50">
+            <p class="inline-flex items-center justify-center gap-1.5 font-medium">
+              <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span>JL. Blimbing VI/21 Pasekaran Batang</span>
+            </p>
+            <div>
+              <p class="inline-flex items-center justify-center gap-1.5 text-sky-100 font-medium">
+                <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0856-4266-2044</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3.5 inline-flex items-center gap-2 bg-white text-sky-800 px-3.5 py-1 rounded-full shadow-md border border-sky-100">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span class="text-[11px] font-extrabold tracking-wider">E-KWITANSI</span>
+            <span class="text-slate-300">|</span>
+            <span id="noKwitansi" class="text-xs font-mono font-extrabold text-sky-700">#INV-000000</span>
+          </div>
         </div>
-        <div class="text-right">
-          <span class="bg-white text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">E-RECEIPT</span>
-          <p id="noKwitansi" class="text-xs text-emerald-100 mt-1 font-mono">#INV-000000</p>
+
+        <div class="absolute -bottom-px left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+          <svg class="relative block w-full h-8" viewBox="0 0 600 55" preserveAspectRatio="none">
+            <path d="M0,10 Q300,56 600,10 L600,55 L0,55 Z" fill="#FDA4AF" fill-opacity="0.9"></path>
+            <path d="M0,16 Q300,60 600,16 L600,55 L0,55 Z" fill="#FFFFFF"></path>
+          </svg>
         </div>
       </div>
 
-      <!-- Detail Transaksi -->
-      <div class="p-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-          <span class="text-xs text-slate-500 uppercase font-semibold">Status Pembayaran</span>
-          <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">LUNAS</span>
+      <!-- Detail Transaksi (Satu Daftar Menyatu Bergaris Bawah, Cap Stempel Terlihat Jelas) -->
+      <div class="relative px-6 pt-3 pb-5 space-y-4">
+        <!-- Stempel Digital Latar Belakang (Jelas & Tidak Tertutup Kotak) -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden pt-10">
+          <div id="stampRing" class="w-44 h-44 rounded-full border-[3px] border-dashed border-sky-300/75 flex flex-col items-center justify-center -rotate-12 select-none">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-sky-400/80 uppercase">Atlas Homestay</span>
+            <span id="stampText" class="text-base font-extrabold tracking-widest text-sky-400/85 my-0.5">LUNAS</span>
+            <span class="text-[9px] font-semibold tracking-widest text-rose-400/85 uppercase">Official E-Kwitansi</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-y-2.5 text-sm">
-          <span class="text-slate-500">Nama Tamu</span>
-          <span id="namaTamu" class="font-semibold text-right">-</span>
-
-          <span class="text-slate-500">NIK / Identitas</span>
-          <span id="nikTamu" class="font-medium text-right">-</span>
-
-          <span class="text-slate-500">No. WhatsApp</span>
-          <span id="waTamu" class="font-medium text-right">-</span>
-
-          <span class="text-slate-500">Alamat</span>
-          <span id="alamatTamu" class="font-medium text-right">-</span>
-
-          <span class="text-slate-500">Tanggal Check-In</span>
-          <span id="tglCheckin" class="font-medium text-right">-</span>
-
-          <span class="text-slate-500">Tipe Kamar</span>
-          <span id="tipeKamar" class="font-semibold text-right">-</span>
-
-          <span class="text-slate-500">Durasi & Tarif</span>
-          <span id="rincianTarif" class="font-medium text-right">-</span>
-
-          <span class="text-slate-500">Metode Bayar</span>
-          <span id="metodeBayar" class="font-medium text-right">-</span>
+        <!-- Baris Status Pembayaran -->
+        <div id="statusBox" class="relative z-10 flex justify-between items-center bg-sky-50/95 border-2 border-sky-200 rounded-2xl px-4 py-3 shadow-2xs">
+          <span class="text-xs text-sky-900 uppercase tracking-wider font-extrabold">Status Pembayaran</span>
+          <span id="statusBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white shadow-xs">LUNAS</span>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-between items-center mt-4">
-          <span class="font-semibold text-slate-700">Total Dibayarkan</span>
-          <span id="totalBayar" class="text-xl font-bold text-emerald-700">Rp 0</span>
+        <!-- Daftar Identitas Tamu & Menginap dengan Garis Bawah Tiap Baris (Latar Transparan agar Cap Terlihat) -->
+        <div class="relative z-10 divide-y divide-slate-200/85 border-y border-slate-200/85 text-sm bg-transparent">
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Nama Tamu</span>
+            <span id="namaTamu" class="font-bold text-slate-900 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">NIK / Identitas</span>
+            <span id="nikTamu" class="font-semibold text-slate-800 font-mono text-xs sm:text-sm text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">No. WhatsApp</span>
+            <span id="waTamu" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Alamat Domisili</span>
+            <span id="alamatTamu" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Tanggal Check-In</span>
+            <span id="tglCheckin" class="font-bold text-slate-800 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Pesanan Kamar</span>
+            <span id="tipeKamar" class="font-extrabold text-sky-700 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Durasi & Tarif</span>
+            <span id="rincianTarif" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+            <span class="text-slate-500 font-medium">Metode Bayar</span>
+            <span id="metodeBayar" class="font-bold text-slate-800 text-right">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garis Sobekan Tiket -->
+      <div class="relative flex items-center justify-between my-1">
+        <div class="ticket-notch w-5 h-5 rounded-full bg-[#eef4fb] border-r-2 border-slate-300 -ml-2.5"></div>
+        <div class="flex-1 border-t-2 border-dashed border-slate-300 mx-2"></div>
+        <div class="ticket-notch w-5 h-5 rounded-full bg-[#fceef0] border-l-2 border-slate-300 -mr-2.5"></div>
+      </div>
+
+      <!-- Total Pembayaran & Rincian DP -->
+      <div class="px-6 pt-3 pb-6 space-y-4">
+        <div class="bg-gradient-to-r from-sky-50 via-white to-rose-50/80 border-2 border-sky-200 rounded-2xl p-4 relative overflow-hidden space-y-2.5 shadow-2xs">
+          <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-sky-500 to-rose-400"></div>
+          <div class="flex justify-between items-center pl-2">
+            <div>
+              <span id="labelTotalBayar" class="block text-xs text-sky-800 font-extrabold uppercase tracking-wide">Total Dibayarkan</span>
+              <span class="text-[11px] text-slate-500 font-medium">Sudah termasuk pajak & layanan</span>
+            </div>
+            <span id="totalBayar" class="text-xl sm:text-2xl font-extrabold text-sky-800">Rp 0</span>
+          </div>
+
+          <div id="boxRincianDp" class="hidden pl-2 pt-2.5 border-t-2 border-dashed border-sky-200 space-y-2 text-xs">
+            <div class="flex justify-between items-center text-slate-700">
+              <span class="font-semibold">Sudah Dibayar (DP)</span>
+              <span id="dpDibayar" class="font-extrabold text-sky-700 text-sm">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center bg-rose-100 border border-rose-300 text-rose-800 px-3 py-2 rounded-xl font-extrabold">
+              <span>Sisa Pelunasan</span>
+              <span id="sisaTagihan" class="text-sm">Rp 0</span>
+            </div>
+          </div>
         </div>
 
-        <p class="text-center text-xs text-slate-400 pt-2">
-          Terima kasih telah menginap di Atlas Homestay Batang. Simpan bukti pembayaran elektronik ini sebagai tanda terima yang sah.
+        <p class="text-center text-xs text-slate-500 leading-relaxed pt-1 border-t border-slate-100">
+          Terima kasih telah menginap di <strong class="text-slate-700">Atlas Homestay Batang</strong>.<br/>
+          Simpan bukti pembayaran elektronik ini sebagai tanda terima yang sah.
         </p>
       </div>
     </div>
@@ -77,18 +192,40 @@
     <!-- Tombol Aksi -->
     <div class="no-print mt-5 grid grid-cols-2 gap-3">
       <button onclick="window.print()"
-        class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow">
-        Cetak / Simpan PDF
+        class="bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Cetak / PDF
       </button>
       <a id="btnWa" target="_blank"
-        class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow text-center">
-        Kirim via WhatsApp
+        class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md shadow-sky-500/25 transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        Kirim WhatsApp
       </a>
     </div>
     <div class="no-print text-center mt-4">
-      <a href="index.html" class="text-sm text-emerald-700 font-medium hover:underline">← Kembali ke Halaman Registrasi</a>
+      <a href="index.html" class="text-sm text-sky-700 hover:text-rose-500 font-semibold underline transition">← Kembali ke Halaman Registrasi</a>
     </div>
   </div>
+
+  <script>
+    const logoCandidates = ["logo.png?v=4", "logo.jpg?v=4", "logo.jpeg?v=4", "Logo.png?v=4", "Logo.jpg?v=4"];
+    let logoIndex = 0;
+    const logoImgEl = document.getElementById("logoImg");
+    logoImgEl.addEventListener("error", () => {
+      logoIndex++;
+      if (logoIndex < logoCandidates.length) {
+        logoImgEl.src = logoCandidates[logoIndex];
+      } else {
+        document.getElementById("logoWrapper").style.display = "none";
+      }
+    });
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -123,6 +260,10 @@
       }
 
       const d = snap.data();
+      const isLunas = d.statusBayar === "LUNAS";
+      const sudahBayar = isLunas ? d.totalBiaya : (d.jumlahDibayar ?? 0);
+      const sisaBayar = isLunas ? 0 : (d.sisaBayar ?? Math.max(0, d.totalBiaya - sudahBayar));
+
       document.getElementById("noKwitansi").textContent = `#${d.noKwitansi}`;
       document.getElementById("namaTamu").textContent = d.nama;
       document.getElementById("nikTamu").textContent = d.nik;
@@ -130,26 +271,44 @@
       document.getElementById("alamatTamu").textContent = d.alamat;
       document.getElementById("tglCheckin").textContent = d.checkin;
       document.getElementById("tipeKamar").textContent = d.tipeKamar;
-      document.getElementById("rincianTarif").textContent = `${d.malam} malam x Rp ${d.hargaPerMalam.toLocaleString("id-ID")}`;
+      document.getElementById("rincianTarif").textContent = `${d.malam} hari x Rp ${d.hargaPerMalam.toLocaleString("id-ID")}`;
       document.getElementById("metodeBayar").textContent = d.metodeBayar;
       document.getElementById("totalBayar").textContent = `Rp ${d.totalBiaya.toLocaleString("id-ID")}`;
 
+      const statusBox = document.getElementById("statusBox");
       const badge = document.getElementById("statusBadge");
+      const stampText = document.getElementById("stampText");
+      const stampRing = document.getElementById("stampRing");
+
       badge.textContent = d.statusBayar;
-      if (d.statusBayar !== "LUNAS") {
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+      stampText.textContent = isLunas ? "LUNAS" : "BELUM LUNAS";
+
+      let infoWaDp = "";
+      if (!isLunas) {
+        document.getElementById("labelTotalBayar").textContent = "Total Tagihan";
+        document.getElementById("boxRincianDp").classList.remove("hidden");
+        document.getElementById("dpDibayar").textContent = `Rp ${sudahBayar.toLocaleString("id-ID")}`;
+        document.getElementById("sisaTagihan").textContent = `Rp ${sisaBayar.toLocaleString("id-ID")}`;
+
+        statusBox.className = "relative z-10 flex justify-between items-center bg-rose-50/95 border-2 border-rose-200 rounded-2xl px-4 py-3 shadow-2xs";
+        badge.className = "px-3.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-xs";
+        stampRing.className = "w-44 h-44 rounded-full border-[3px] border-dashed border-rose-300/80 flex flex-col items-center justify-center -rotate-12 select-none";
+        stampText.className = "text-sm font-extrabold tracking-widest text-rose-400/90 my-0.5";
+
+        infoWaDp = `Sudah Dibayar (DP): Rp ${sudahBayar.toLocaleString("id-ID")}\n` +
+                   `Sisa Pelunasan: *Rp ${sisaBayar.toLocaleString("id-ID")}*\n`;
       }
 
-      // Format nomor WA untuk link kirim bukti
       let hp = d.telepon.replace(/\D/g, "");
       if (hp.startsWith("0")) hp = "62" + hp.slice(1);
       const pesan = encodeURIComponent(
         `Halo Kak *${d.nama}*,\nBerikut E-Kwitansi menginap di *Atlas Homestay Batang*:\n\n` +
         `No. Kwitansi: *${d.noKwitansi}*\n` +
-        `Check-In: ${d.checkin} (${d.malam} malam)\n` +
-        `Kamar: ${d.tipeKamar}\n` +
-        `Total: *Rp ${d.totalBiaya.toLocaleString("id-ID")}* (${d.statusBayar})\n\n` +
-        `Link Kwitansi Digital: ${window.location.href}\nTerima kasih!`
+        `Check-In: ${d.checkin} (${d.malam} hari)\n` +
+        `Pesanan: ${d.tipeKamar}\n` +
+        `Total Tagihan: *Rp ${d.totalBiaya.toLocaleString("id-ID")}* (${d.statusBayar})\n` +
+        infoWaDp + `\n` +
+        `Link E-Kwitansi Digital: ${window.location.href}\nTerima kasih!`
       );
       document.getElementById("btnWa").href = `https://wa.me/${hp}?text=${pesan}`;
 
