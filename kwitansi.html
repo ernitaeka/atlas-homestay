@@ -43,14 +43,14 @@
   <div id="receiptContainer" class="hidden max-w-lg mx-auto">
     <div class="receipt-card bg-white rounded-[28px] shadow-[0_22px_55px_rgba(14,116,144,0.16)] border-2 border-sky-100 overflow-hidden">
       
-      <!-- Kop Kwitansi (Logo Tengah Atas) -->
+      <!-- Kop Kwitansi (Logo Tengah Atas - Sama Persis dengan index.html) -->
       <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#1D4ED8] text-white pt-8 pb-13 px-6 text-center overflow-hidden">
         <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
         <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col items-center">
-          <div id="logoWrapper" class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
-            <img id="logoImg" src="logo.png" alt="Logo Atlas Homestay"
+          <div class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
+            <img src="logo.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
               class="w-full h-full object-contain rounded-full" />
           </div>
 
@@ -90,7 +90,7 @@
         </div>
       </div>
 
-      <!-- Detail Transaksi (Satu Daftar Menyatu Bergaris Bawah, Cap Stempel Terlihat Jelas) -->
+      <!-- Detail Transaksi -->
       <div class="relative px-6 pt-3 pb-5 space-y-4">
         <!-- Stempel Digital Latar Belakang -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden pt-10">
@@ -107,7 +107,7 @@
           <span id="statusBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white shadow-xs">LUNAS</span>
         </div>
 
-        <!-- Daftar Identitas Tamu & Menginap dengan Garis Bawah Tiap Baris -->
+        <!-- Daftar Identitas Tamu & Menginap -->
         <div class="relative z-10 divide-y divide-slate-200/85 border-y border-slate-200/85 text-sm bg-transparent">
           <div class="flex items-center justify-between gap-3 py-2.5 px-1">
             <span class="text-slate-500 font-medium">Nama Tamu</span>
@@ -212,20 +212,6 @@
       <a href="index.html" class="text-sm text-sky-700 hover:text-rose-500 font-semibold underline transition">← Kembali ke Halaman Registrasi</a>
     </div>
   </div>
-
-  <script>
-    const logoCandidates = ["logo.png?v=5", "logo.jpg?v=5", "logo.jpeg?v=5", "Logo.png?v=5", "Logo.jpg?v=5"];
-    let logoIndex = 0;
-    const logoImgEl = document.getElementById("logoImg");
-    logoImgEl.addEventListener("error", () => {
-      logoIndex++;
-      if (logoIndex < logoCandidates.length) {
-        logoImgEl.src = logoCandidates[logoIndex];
-      } else {
-        document.getElementById("logoWrapper").style.display = "none";
-      }
-    });
-  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
