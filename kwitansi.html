@@ -50,7 +50,7 @@
 
         <div class="relative z-10 flex flex-col items-center">
           <div id="logoWrapper" class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
-            <img id="logo.png" alt="Logo Atlas Homestay"
+            <img id="logoImg" src="logo.png" alt="Logo Atlas Homestay"
               class="w-full h-full object-contain rounded-full" />
           </div>
 
@@ -92,7 +92,7 @@
 
       <!-- Detail Transaksi (Satu Daftar Menyatu Bergaris Bawah, Cap Stempel Terlihat Jelas) -->
       <div class="relative px-6 pt-3 pb-5 space-y-4">
-        <!-- Stempel Digital Latar Belakang (Jelas & Tidak Tertutup Kotak) -->
+        <!-- Stempel Digital Latar Belakang -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden pt-10">
           <div id="stampRing" class="w-44 h-44 rounded-full border-[3px] border-dashed border-sky-300/75 flex flex-col items-center justify-center -rotate-12 select-none">
             <span class="text-[10px] font-bold tracking-[0.2em] text-sky-400/80 uppercase">Atlas Homestay</span>
@@ -107,7 +107,7 @@
           <span id="statusBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white shadow-xs">LUNAS</span>
         </div>
 
-        <!-- Daftar Identitas Tamu & Menginap dengan Garis Bawah Tiap Baris (Latar Transparan agar Cap Terlihat) -->
+        <!-- Daftar Identitas Tamu & Menginap dengan Garis Bawah Tiap Baris -->
         <div class="relative z-10 divide-y divide-slate-200/85 border-y border-slate-200/85 text-sm bg-transparent">
           <div class="flex items-center justify-between gap-3 py-2.5 px-1">
             <span class="text-slate-500 font-medium">Nama Tamu</span>
@@ -214,7 +214,7 @@
   </div>
 
   <script>
-    const logoCandidates = ["logo.png?v=4", "logo.jpg?v=4", "logo.jpeg?v=4", "Logo.png?v=4", "Logo.jpg?v=4"];
+    const logoCandidates = ["logo.png?v=5", "logo.jpg?v=5", "logo.jpeg?v=5", "Logo.png?v=5", "Logo.jpg?v=5"];
     let logoIndex = 0;
     const logoImgEl = document.getElementById("logoImg");
     logoImgEl.addEventListener("error", () => {
