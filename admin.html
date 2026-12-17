@@ -340,7 +340,7 @@
       renderTabel(e.target.value);
     });
 
-    // Export Laporan Excel (.xls) Bersih, Space Lega & TTD Pojok Kiri/Kanan
+    // Export Laporan Excel (.xls) Bersih, Space Lega, TTD Pojok Kiri/Kanan & Tahun 2027
     document.getElementById("btnExport").addEventListener("click", () => {
       let totalBiayaAll = 0;
       let totalMasukAll = 0;
@@ -498,10 +498,12 @@
             <tr style="height:26pt;"><td colspan="14"></td></tr>
             <tr style="height:22pt;">
               <td colspan="10"></td>
-              <td colspan="4" style="text-align:center; font-size:12pt; color:#0f172a;">Batang, .................................</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; color:#0f172a;">Batang, ...................... 2027</td>
             </tr>
             <tr style="height:20pt;">
-              <td colspan="14" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
+              <td colspan="6"></td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
             </tr>
             <tr style="height:20pt;">
               <td colspan="4" style="text-align:center; font-size:12pt; color:#334155;">Owner Atlas Homestay</td>
@@ -514,11 +516,11 @@
               <td colspan="14"></td>
             </tr>
 
-            <!-- Nama Kedua Owner (Pojok Kiri: Anggoro, Pojok Kanan: Bu Gustin) -->
+            <!-- Nama Kedua Owner (Pojok Kiri: Drs. Y. Anggoro Triharyanto. M.Eng., Pojok Kanan: Gustindjati) -->
             <tr style="height:22pt;">
-              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Anggoro</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Drs. Y. Anggoro Triharyanto. M.Eng.</td>
               <td colspan="6"></td>
-              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Bu Gustin</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Gustindjati</td>
             </tr>
           </table>
         </body>
