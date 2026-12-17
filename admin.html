@@ -157,7 +157,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const PIN_ADMIN = "1234";
+    // Daftar PIN Admin (bisa diubah kapan saja)
+    const DAFTAR_ADMIN = {
+      "1234": "Admin 1",
+      "5678": "Bu Gustin"
+    };
 
     const firebaseConfig = {
       apiKey: "AIzaSyCu6KwNg7bY192Hhby7-7ERH7JVHmToUjo",
@@ -174,7 +178,9 @@
     let allDocs = [];
 
     function cekLogin() {
-      if (document.getElementById("pinInput").value === PIN_ADMIN) {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (DAFTAR_ADMIN[pin]) {
+        sessionStorage.setItem("adminAktif", DAFTAR_ADMIN[pin]);
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
         mulaiPantauData();
