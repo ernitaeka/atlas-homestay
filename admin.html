@@ -340,13 +340,18 @@
       renderTabel(e.target.value);
     });
 
-    // Export Laporan Excel (.xls) Rapi, Lega (Ada Glang/Jarak) & Siap Cetak
+    // Export Laporan Excel (.xls) Super Rapi, Lega & Ada TTD Owner
     document.getElementById("btnExport").addEventListener("click", () => {
       let totalBiayaAll = 0;
       let totalMasukAll = 0;
       let totalSisaAll = 0;
       let lunasCount = 0;
       let dpCount = 0;
+
+      const tglList = allDocs.map(x => x.data.checkin).filter(Boolean);
+      const periodeLaporan = tglList.length > 0
+        ? `${tglList[tglList.length - 1]} s/d ${tglList[0]}`
+        : "Semua Tanggal";
 
       const rowsHtml = allDocs.map(({ data: r }, idx) => {
         const isLunas = r.statusBayar === "LUNAS";
@@ -365,20 +370,20 @@
 
         return `
           <tr style="background-color:${bgRow}; height:28pt; vertical-align:middle;">
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 8px; text-align:center;">${idx + 1}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; font-weight:bold; color:#0369a1; mso-number-format:'\\@';">&nbsp;${r.noKwitansi || "-"}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; font-weight:bold; color:#1e293b;">&nbsp;${r.nama || "-"}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.nik || "-"}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.telepon || "-"}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px;">&nbsp;${r.alamat || "-"}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">${r.checkin || "-"}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 8px; text-align:center;">${r.malam || 0} hari</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:center;">${r.tipeKamar || "-"}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; mso-number-format:'\\#\\,\\#\\#0';">${totalBiaya}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; color:#0369a1; font-weight:bold; mso-number-format:'\\#\\,\\#\\#0';">${sudahBayar}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; color:${sisaBayar > 0 ? '#be123c' : '#64748b'}; font-weight:${sisaBayar > 0 ? 'bold' : 'normal'}; mso-number-format:'\\#\\,\\#\\#0';">${sisaBayar}&nbsp;</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center;">${r.metodeBayar || "-"}</td>
-            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; background-color:${statusBg}; color:${statusColor}; font-weight:bold;">${r.statusBayar || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 8px; text-align:center;">${idx + 1}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center; font-weight:bold; color:#0369a1; mso-number-format:'\\@';">&nbsp;${r.noKwitansi || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px; font-weight:bold; color:#1e293b;">&nbsp;${r.nama || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.nik || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.telepon || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px;">&nbsp;${r.alamat || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center; mso-number-format:'\\@';">${r.checkin || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 8px; text-align:center;">${r.malam || 0} hari</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px; text-align:center;">${r.tipeKamar || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px; text-align:right; mso-number-format:'\\#\\,\\#\\#0';">${totalBiaya}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px; text-align:right; color:#0369a1; font-weight:bold; mso-number-format:'\\#\\,\\#\\#0';">${sudahBayar}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 12px; text-align:right; color:${sisaBayar > 0 ? '#be123c' : '#64748b'}; font-weight:${sisaBayar > 0 ? 'bold' : 'normal'}; mso-number-format:'\\#\\,\\#\\#0';">${sisaBayar}&nbsp;</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center;">${r.metodeBayar || "-"}</td>
+            <td style="border:0.5pt solid #94a3b8; padding:6px 10px; text-align:center; background-color:${statusBg}; color:${statusColor}; font-weight:bold;">${r.statusBayar || "-"}</td>
           </tr>`;
       }).join("");
 
@@ -416,31 +421,34 @@
         <body>
           <table>
             <colgroup>
-              <col style="width:45px;" />   <!-- No -->
-              <col style="width:130px;" />  <!-- No Kwitansi -->
-              <col style="width:190px;" />  <!-- Nama Tamu -->
-              <col style="width:165px;" />  <!-- NIK -->
-              <col style="width:140px;" />  <!-- WhatsApp -->
-              <col style="width:200px;" />  <!-- Alamat -->
-              <col style="width:115px;" />  <!-- Check-In -->
-              <col style="width:95px;" />   <!-- Lama Inap -->
-              <col style="width:165px;" />  <!-- Pesanan -->
-              <col style="width:135px;" />  <!-- Total Biaya -->
-              <col style="width:140px;" />  <!-- Sudah Dibayar -->
-              <col style="width:135px;" />  <!-- Sisa Tagihan -->
-              <col style="width:130px;" />  <!-- Metode -->
-              <col style="width:140px;" />  <!-- Status -->
+              <col style="width:45px;" />   <!-- A: No -->
+              <col style="width:130px;" />  <!-- B: No Kwitansi -->
+              <col style="width:190px;" />  <!-- C: Nama Tamu -->
+              <col style="width:165px;" />  <!-- D: NIK -->
+              <col style="width:140px;" />  <!-- E: WhatsApp -->
+              <col style="width:195px;" />  <!-- F: Alamat -->
+              <col style="width:115px;" />  <!-- G: Check-In -->
+              <col style="width:90px;" />   <!-- H: Lama Inap -->
+              <col style="width:155px;" />  <!-- I: Pesanan -->
+              <col style="width:135px;" />  <!-- J: Total Biaya -->
+              <col style="width:140px;" />  <!-- K: Sudah Dibayar -->
+              <col style="width:135px;" />  <!-- L: Sisa Tagihan -->
+              <col style="width:135px;" />  <!-- M: Metode -->
+              <col style="width:135px;" />  <!-- N: Status -->
             </colgroup>
 
             <!-- Kop Judul -->
             <tr style="height:30pt;">
               <td colspan="14" style="font-size:16pt; font-weight:bold; color:#0284c7; text-align:center;">LAPORAN TRANSAKSI TAMU - ATLAS HOMESTAY BATANG</td>
             </tr>
-            <tr style="height:20pt;">
-              <td colspan="14" style="font-size:10.5pt; color:#475569; text-align:center;">JL. Blimbing VI/21 Pasekaran Batang  •  WA: 0856-4266-2044  •  Tanggal Cetak: ${tglCetak}</td>
+            <tr style="height:19pt;">
+              <td colspan="14" style="font-size:10.5pt; color:#475569; text-align:center;">JL. Blimbing VI/21 Pasekaran Batang  •  WA: 0856-4266-2044</td>
+            </tr>
+            <tr style="height:19pt;">
+              <td colspan="14" style="font-size:10pt; font-weight:bold; color:#0f172a; text-align:center;">Periode Transaksi: ${periodeLaporan}  •  Tanggal Cetak: ${tglCetak}</td>
             </tr>
 
-            <!-- Jarak/Glang Kosong -->
+            <!-- Jarak Kosong -->
             <tr style="height:14pt;"><td colspan="14"></td></tr>
 
             <!-- Ringkasan Singkat -->
@@ -452,7 +460,7 @@
               <td colspan="4" style="background-color:#ffe4e6; border:0.5pt solid #fda4af; font-weight:bold; color:#be123c; text-align:center;">Total Sisa Tagihan: Rp ${totalSisaAll.toLocaleString("id-ID")}</td>
             </tr>
 
-            <!-- Jarak/Glang Kosong -->
+            <!-- Jarak Kosong -->
             <tr style="height:14pt;"><td colspan="14"></td></tr>
 
             <!-- Header Tabel -->
@@ -483,6 +491,33 @@
               <td style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#0369a1; mso-number-format:'\\#\\,\\#\\#0';">${totalMasukAll}&nbsp;</td>
               <td style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#be123c; mso-number-format:'\\#\\,\\#\\#0';">${totalSisaAll}&nbsp;</td>
               <td colspan="2" style="border:1pt solid #0284c7; padding:8px;"></td>
+            </tr>
+
+            <!-- Jarak Sebelum Tanda Tangan -->
+            <tr style="height:24pt;"><td colspan="14"></td></tr>
+            <tr style="height:18pt;">
+              <td colspan="10"></td>
+              <td colspan="4" style="text-align:center; font-size:11pt; color:#1e293b;">Batang, ${tglCetak}</td>
+            </tr>
+            <tr style="height:18pt;">
+              <td colspan="10"></td>
+              <td colspan="4" style="text-align:center; font-size:11pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
+            </tr>
+            <tr style="height:18pt;">
+              <td colspan="10"></td>
+              <td colspan="4" style="text-align:center; font-size:10.5pt; color:#475569;">Owner Atlas Homestay</td>
+            </tr>
+
+            <!-- Ruang Tanda Tangan -->
+            <tr style="height:52pt;">
+              <td colspan="10"></td>
+              <td colspan="4"></td>
+            </tr>
+
+            <!-- Garis & Nama Owner -->
+            <tr style="height:20pt;">
+              <td colspan="10"></td>
+              <td colspan="4" style="text-align:center; font-size:11pt; font-weight:bold; color:#0f172a;">( ........................................ )</td>
             </tr>
           </table>
         </body>
