@@ -33,9 +33,9 @@
       <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#2563EB] text-white pt-7 pb-10 px-6 text-center overflow-hidden">
         <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
         <div class="relative z-10 flex flex-col items-center">
-          <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
+          <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden p-1.5">
             <img src="Logo.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
-              class="w-full h-full object-contain scale-[1.45] rounded-full" />
+              class="w-full h-full object-contain rounded-full" />
           </div>
           <h1 class="text-lg font-extrabold tracking-wide">ADMIN ATLAS HOMESTAY</h1>
           <p class="text-xs text-sky-100 mt-1">JL. Blimbing VI/21 Pasekaran Batang</p>
@@ -68,9 +68,9 @@
       <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
       <div class="relative z-10 flex flex-col items-center">
         <!-- Logo Tengah Atas -->
-        <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
+        <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden p-1.5">
           <img src="Logo.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
-            class="w-full h-full object-contain scale-[1.45] rounded-full" />
+            class="w-full h-full object-contain rounded-full" />
         </div>
 
         <span class="inline-flex items-center gap-1.5 bg-white/20 border border-white/30 px-3.5 py-0.5 rounded-full text-[11px] font-semibold mb-1.5">
@@ -340,41 +340,45 @@
       renderTabel(e.target.value);
     });
 
-    // Export Laporan Excel (.xls) Lengkap dengan Tabel, Border, Warna & Total
+    // Export Laporan Excel (.xls) Rapi, Lega (Ada Glang/Jarak) & Siap Cetak
     document.getElementById("btnExport").addEventListener("click", () => {
       let totalBiayaAll = 0;
       let totalMasukAll = 0;
       let totalSisaAll = 0;
+      let lunasCount = 0;
+      let dpCount = 0;
 
       const rowsHtml = allDocs.map(({ data: r }, idx) => {
         const isLunas = r.statusBayar === "LUNAS";
-        const sudahBayar = isLunas ? r.totalBiaya : (r.jumlahDibayar ?? 0);
-        const sisaBayar = isLunas ? 0 : (r.sisaBayar ?? Math.max(0, r.totalBiaya - sudahBayar));
+        const sudahBayar = isLunas ? Number(r.totalBiaya || 0) : Number(r.jumlahDibayar ?? 0);
+        const totalBiaya = Number(r.totalBiaya || 0);
+        const sisaBayar = isLunas ? 0 : Number(r.sisaBayar ?? Math.max(0, totalBiaya - sudahBayar));
 
-        totalBiayaAll += Number(r.totalBiaya || 0);
-        totalMasukAll += Number(sudahBayar || 0);
-        totalSisaAll += Number(sisaBayar || 0);
+        totalBiayaAll += totalBiaya;
+        totalMasukAll += sudahBayar;
+        totalSisaAll += sisaBayar;
+        if (isLunas) lunasCount++; else dpCount++;
 
         const bgRow = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
         const statusBg = isLunas ? "#e0f2fe" : "#ffe4e6";
         const statusColor = isLunas ? "#0369a1" : "#be123c";
 
         return `
-          <tr style="background-color:${bgRow};">
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center;">${idx + 1}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center; font-weight:bold;">${r.noKwitansi || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px;">${r.nama || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; mso-number-format:'\\@';">${r.nik || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; mso-number-format:'\\@';">${r.telepon || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px;">${r.alamat || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center;">${r.checkin || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center;">${r.malam || 0} hari</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px;">${r.tipeKamar || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:right;">Rp ${Number(r.totalBiaya || 0).toLocaleString("id-ID")}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:right;">Rp ${Number(sudahBayar || 0).toLocaleString("id-ID")}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:right;">Rp ${Number(sisaBayar || 0).toLocaleString("id-ID")}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center;">${r.metodeBayar || "-"}</td>
-            <td style="border:1px solid #94a3b8; padding:6px 8px; text-align:center; background-color:${statusBg}; color:${statusColor}; font-weight:bold;">${r.statusBayar || "-"}</td>
+          <tr style="background-color:${bgRow}; height:28pt; vertical-align:middle;">
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 8px; text-align:center;">${idx + 1}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; font-weight:bold; color:#0369a1; mso-number-format:'\\@';">&nbsp;${r.noKwitansi || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; font-weight:bold; color:#1e293b;">&nbsp;${r.nama || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.nik || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">&nbsp;${r.telepon || "-"}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px;">&nbsp;${r.alamat || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; mso-number-format:'\\@';">${r.checkin || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 8px; text-align:center;">${r.malam || 0} hari</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:center;">${r.tipeKamar || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; mso-number-format:'\\#\\,\\#\\#0';">${totalBiaya}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; color:#0369a1; font-weight:bold; mso-number-format:'\\#\\,\\#\\#0';">${sudahBayar}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 12px; text-align:right; color:${sisaBayar > 0 ? '#be123c' : '#64748b'}; font-weight:${sisaBayar > 0 ? 'bold' : 'normal'}; mso-number-format:'\\#\\,\\#\\#0';">${sisaBayar}&nbsp;</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center;">${r.metodeBayar || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:6px 10px; text-align:center; background-color:${statusBg}; color:${statusColor}; font-weight:bold;">${r.statusBayar || "-"}</td>
           </tr>`;
       }).join("");
 
@@ -384,48 +388,107 @@
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
         <head>
           <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Rekap Tamu</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                    <x:Print>
+                      <x:ValidPrinterInfo/>
+                      <x:PaperSizeIndex>9</x:PaperSizeIndex>
+                      <x:Orientation>Landscape</x:Orientation>
+                    </x:Print>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
           <style>
-            body { font-family: Arial, sans-serif; font-size: 11pt; }
-            table { border-collapse: collapse; width: 100%; }
+            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
+            table { border-collapse: collapse; }
+            th, td { vertical-align: middle; }
           </style>
         </head>
         <body>
           <table>
-            <tr>
-              <td colspan="14" style="font-size:16pt; font-weight:bold; color:#0284c7; padding:8px 0;">LAPORAN TRANSAKSI TAMU - ATLAS HOMESTAY BATANG</td>
+            <colgroup>
+              <col style="width:45px;" />   <!-- No -->
+              <col style="width:130px;" />  <!-- No Kwitansi -->
+              <col style="width:190px;" />  <!-- Nama Tamu -->
+              <col style="width:165px;" />  <!-- NIK -->
+              <col style="width:140px;" />  <!-- WhatsApp -->
+              <col style="width:200px;" />  <!-- Alamat -->
+              <col style="width:115px;" />  <!-- Check-In -->
+              <col style="width:95px;" />   <!-- Lama Inap -->
+              <col style="width:165px;" />  <!-- Pesanan -->
+              <col style="width:135px;" />  <!-- Total Biaya -->
+              <col style="width:140px;" />  <!-- Sudah Dibayar -->
+              <col style="width:135px;" />  <!-- Sisa Tagihan -->
+              <col style="width:130px;" />  <!-- Metode -->
+              <col style="width:140px;" />  <!-- Status -->
+            </colgroup>
+
+            <!-- Kop Judul -->
+            <tr style="height:30pt;">
+              <td colspan="14" style="font-size:16pt; font-weight:bold; color:#0284c7; text-align:center;">LAPORAN TRANSAKSI TAMU - ATLAS HOMESTAY BATANG</td>
             </tr>
-            <tr>
-              <td colspan="14" style="font-size:10pt; color:#475569; padding-bottom:10px;">JL. Blimbing VI/21 Pasekaran Batang • WA: 0856-4266-2044 • Dicetak: ${tglCetak}</td>
+            <tr style="height:20pt;">
+              <td colspan="14" style="font-size:10.5pt; color:#475569; text-align:center;">JL. Blimbing VI/21 Pasekaran Batang  •  WA: 0856-4266-2044  •  Tanggal Cetak: ${tglCetak}</td>
             </tr>
-            <tr style="background-color:#0284c7; color:#ffffff; font-weight:bold; text-align:center;">
-              <th style="border:1px solid #0369a1; padding:8px;">No</th>
-              <th style="border:1px solid #0369a1; padding:8px;">No. Kwitansi</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Nama Tamu</th>
-              <th style="border:1px solid #0369a1; padding:8px;">NIK</th>
-              <th style="border:1px solid #0369a1; padding:8px;">WhatsApp</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Alamat</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Check-In</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Lama Inap</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Pesanan</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Total Biaya</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Sudah Dibayar</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Sisa Tagihan</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Metode</th>
-              <th style="border:1px solid #0369a1; padding:8px;">Status</th>
+
+            <!-- Jarak/Glang Kosong -->
+            <tr style="height:14pt;"><td colspan="14"></td></tr>
+
+            <!-- Ringkasan Singkat -->
+            <tr style="height:26pt;">
+              <td colspan="3" style="background-color:#f0f9ff; border:0.5pt solid #7dd3fc; font-weight:bold; color:#0c4a6e; text-align:center;">Total Transaksi: ${allDocs.length} (${lunasCount} Lunas, ${dpCount} DP)</td>
+              <td colspan="1"></td>
+              <td colspan="5" style="background-color:#e0f2fe; border:0.5pt solid #38bdf8; font-weight:bold; color:#0369a1; text-align:center;">Total Uang Masuk: Rp ${totalMasukAll.toLocaleString("id-ID")}</td>
+              <td colspan="1"></td>
+              <td colspan="4" style="background-color:#ffe4e6; border:0.5pt solid #fda4af; font-weight:bold; color:#be123c; text-align:center;">Total Sisa Tagihan: Rp ${totalSisaAll.toLocaleString("id-ID")}</td>
             </tr>
+
+            <!-- Jarak/Glang Kosong -->
+            <tr style="height:14pt;"><td colspan="14"></td></tr>
+
+            <!-- Header Tabel -->
+            <tr style="background-color:#0284c7; color:#ffffff; font-weight:bold; text-align:center; height:32pt;">
+              <th style="border:1pt solid #0369a1; padding:8px;">No</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">No. Kwitansi</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Nama Tamu</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">NIK</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">WhatsApp</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Alamat</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Check-In</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Lama</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Pesanan</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Total Biaya (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Sudah Dibayar (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Sisa Tagihan (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Metode</th>
+              <th style="border:1pt solid #0369a1; padding:8px;">Status</th>
+            </tr>
+
+            <!-- Isi Data -->
             ${rowsHtml}
-            <tr style="background-color:#e0f2fe; font-weight:bold;">
-              <td colspan="9" style="border:1px solid #0284c7; padding:8px; text-align:right; color:#0c4a6e;">TOTAL KESELURUHAN (${allDocs.length} Transaksi)</td>
-              <td style="border:1px solid #0284c7; padding:8px; text-align:right; color:#0c4a6e;">Rp ${totalBiayaAll.toLocaleString("id-ID")}</td>
-              <td style="border:1px solid #0284c7; padding:8px; text-align:right; color:#0369a1;">Rp ${totalMasukAll.toLocaleString("id-ID")}</td>
-              <td style="border:1px solid #0284c7; padding:8px; text-align:right; color:#be123c;">Rp ${totalSisaAll.toLocaleString("id-ID")}</td>
-              <td colspan="2" style="border:1px solid #0284c7; padding:8px;"></td>
+
+            <!-- Baris Total Bawah -->
+            <tr style="background-color:#e0f2fe; font-weight:bold; height:30pt;">
+              <td colspan="9" style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#0c4a6e;">TOTAL KESELURUHAN (${allDocs.length} Transaksi)&nbsp;&nbsp;</td>
+              <td style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#0c4a6e; mso-number-format:'\\#\\,\\#\\#0';">${totalBiayaAll}&nbsp;</td>
+              <td style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#0369a1; mso-number-format:'\\#\\,\\#\\#0';">${totalMasukAll}&nbsp;</td>
+              <td style="border:1pt solid #0284c7; padding:8px 12px; text-align:right; color:#be123c; mso-number-format:'\\#\\,\\#\\#0';">${totalSisaAll}&nbsp;</td>
+              <td colspan="2" style="border:1pt solid #0284c7; padding:8px;"></td>
             </tr>
           </table>
         </body>
         </html>`;
 
-      const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const blob = new Blob(["\ufeff", tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
