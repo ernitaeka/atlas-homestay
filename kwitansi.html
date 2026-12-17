@@ -25,10 +25,25 @@
     }
 
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       .no-print { display: none !important; }
-      body { background: white !important; padding: 0 !important; background-image: none !important; }
-      .receipt-card { box-shadow: none !important; border: 1.5px solid #94a3b8 !important; }
-      .ticket-notch { background: white !important; border-color: #94a3b8 !important; }
+      body {
+        background: white !important;
+        padding: 0 !important;
+        background-image: none !important;
+      }
+      .receipt-card {
+        box-shadow: none !important;
+        border: 1.5px solid #cbd5e1 !important;
+        margin: 0 auto !important;
+      }
+      .ticket-notch {
+        background: white !important;
+        border-color: #cbd5e1 !important;
+      }
     }
   </style>
 </head>
@@ -43,7 +58,7 @@
   <div id="receiptContainer" class="hidden max-w-lg mx-auto">
     <div class="receipt-card bg-white rounded-[28px] shadow-[0_22px_55px_rgba(14,116,144,0.16)] border-2 border-sky-100 overflow-hidden">
       
-      <!-- Kop Kwitansi (Logo Tengah Atas - Sama Persis dengan admin.html & index.html) -->
+      <!-- Kop Kwitansi -->
       <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#1D4ED8] text-white pt-8 pb-13 px-6 text-center overflow-hidden">
         <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
         <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
