@@ -340,7 +340,7 @@
       renderTabel(e.target.value);
     });
 
-    // Export Laporan Excel (.xls) Bersih (Warna Tidak Meluber) & TTD 2 Owner (Anggoro & Bu Gustin)
+    // Export Laporan Excel (.xls) Bersih, Space Lega & TTD Pojok Kiri/Kanan
     document.getElementById("btnExport").addEventListener("click", () => {
       let totalBiayaAll = 0;
       let totalMasukAll = 0;
@@ -448,8 +448,9 @@
               <td colspan="14" style="font-size:12pt; font-weight:bold; color:#0f172a; text-align:center;">Periode Transaksi: ${periodeLaporan}  •  Tanggal Cetak: ${tglCetak}</td>
             </tr>
 
-            <!-- Jarak Kosong -->
-            <tr style="height:14pt;"><td colspan="14"></td></tr>
+            <!-- Jarak Kosong Lebih Lega antara Judul dan Kotak Ringkasan -->
+            <tr style="height:18pt;"><td colspan="14"></td></tr>
+            <tr style="height:18pt;"><td colspan="14"></td></tr>
 
             <!-- Ringkasan Singkat -->
             <tr style="height:28pt;">
@@ -460,10 +461,10 @@
               <td colspan="4" style="background-color:#ffe4e6; border:1pt solid #be123c; font-weight:bold; color:#be123c; text-align:center; font-size:12pt;">Total Sisa Tagihan: Rp ${totalSisaAll.toLocaleString("id-ID")}</td>
             </tr>
 
-            <!-- Jarak Kosong -->
-            <tr style="height:14pt;"><td colspan="14"></td></tr>
+            <!-- Jarak Kosong antara Ringkasan dan Header Tabel -->
+            <tr style="height:18pt;"><td colspan="14"></td></tr>
 
-            <!-- Header Tabel (Warna langsung di setiap th agar tidak meluber ke kolom O, P, dst) -->
+            <!-- Header Tabel -->
             <tr style="height:34pt; text-align:center;">
               <th style="background-color:#0284c7; color:#ffffff; font-weight:bold; border:1pt solid #0f172a; padding:8px; font-size:12pt;">No</th>
               <th style="background-color:#0284c7; color:#ffffff; font-weight:bold; border:1pt solid #0f172a; padding:8px; font-size:12pt;">No. Kwitansi</th>
@@ -484,7 +485,7 @@
             <!-- Isi Data -->
             ${rowsHtml}
 
-            <!-- Baris Total Bawah (Warna langsung di setiap td) -->
+            <!-- Baris Total Bawah -->
             <tr style="height:32pt; font-weight:bold;">
               <td colspan="9" style="background-color:#e0f2fe; border:1pt solid #0f172a; padding:8px 12px; text-align:right; color:#0c4a6e; font-size:12pt;">TOTAL KESELURUHAN (${allDocs.length} Transaksi)&nbsp;&nbsp;</td>
               <td style="background-color:#e0f2fe; border:1pt solid #0f172a; padding:8px 12px; text-align:right; color:#0c4a6e; font-size:12pt; mso-number-format:'\\#\\,\\#\\#0';">${totalBiayaAll}&nbsp;</td>
@@ -495,18 +496,17 @@
 
             <!-- Jarak Sebelum Tanda Tangan -->
             <tr style="height:26pt;"><td colspan="14"></td></tr>
-            <tr style="height:20pt;">
-              <td colspan="8"></td>
-              <td colspan="6" style="text-align:center; font-size:12pt; color:#0f172a;">Batang, ${tglCetak}</td>
+            <tr style="height:22pt;">
+              <td colspan="10"></td>
+              <td colspan="4" style="text-align:center; font-size:12pt; color:#0f172a;">Batang, .................................</td>
             </tr>
             <tr style="height:20pt;">
-              <td colspan="8"></td>
-              <td colspan="6" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
+              <td colspan="14" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a;">Mengetahui,</td>
             </tr>
             <tr style="height:20pt;">
-              <td colspan="8"></td>
-              <td colspan="3" style="text-align:center; font-size:12pt; color:#334155;">Owner Atlas Homestay</td>
-              <td colspan="3" style="text-align:center; font-size:12pt; color:#334155;">Owner Atlas Homestay</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; color:#334155;">Owner Atlas Homestay</td>
+              <td colspan="6"></td>
+              <td colspan="4" style="text-align:center; font-size:12pt; color:#334155;">Owner Atlas Homestay</td>
             </tr>
 
             <!-- Ruang Tanda Tangan -->
@@ -514,11 +514,11 @@
               <td colspan="14"></td>
             </tr>
 
-            <!-- Nama Kedua Owner -->
+            <!-- Nama Kedua Owner (Pojok Kiri: Anggoro, Pojok Kanan: Bu Gustin) -->
             <tr style="height:22pt;">
-              <td colspan="8"></td>
-              <td colspan="3" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Anggoro</td>
-              <td colspan="3" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Bu Gustin</td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Anggoro</td>
+              <td colspan="6"></td>
+              <td colspan="4" style="text-align:center; font-size:12pt; font-weight:bold; color:#0f172a; text-decoration:underline;">Bu Gustin</td>
             </tr>
           </table>
         </body>
