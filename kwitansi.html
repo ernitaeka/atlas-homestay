@@ -3,234 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Kwitansi - Atlas Homestay Batang</title>
+  <title>Admin Dashboard - Atlas Homestay Batang</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .modern-bg {
-      background-color: #f3f6fb;
+      background-color: #f4f7fb;
       background-image:
-        radial-gradient(at 0% 0%, rgba(125, 211, 252, 0.38) 0px, transparent 50%),
-        radial-gradient(at 100% 10%, rgba(254, 205, 211, 0.45) 0px, transparent 48%),
-        radial-gradient(at 95% 95%, rgba(186, 230, 253, 0.40) 0px, transparent 50%),
-        radial-gradient(at 5% 90%, rgba(253, 164, 175, 0.30) 0px, transparent 45%),
+        radial-gradient(at 0% 0%, rgba(125, 211, 252, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(254, 205, 211, 0.42) 0px, transparent 48%),
+        radial-gradient(at 95% 95%, rgba(186, 230, 253, 0.38) 0px, transparent 50%),
+        radial-gradient(at 5% 90%, rgba(253, 164, 175, 0.28) 0px, transparent 45%),
         radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
     }
 
     .header-glass-overlay {
       background:
-        linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 38.5%),
-        linear-gradient(235deg, rgba(254, 205, 211, 0.25) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 42.5%),
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%);
-    }
-
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        color-adjust: exact !important;
-      }
-      .no-print { display: none !important; }
-      body {
-        background: white !important;
-        padding: 0 !important;
-        background-image: none !important;
-      }
-      .receipt-card {
-        box-shadow: none !important;
-        border: 1.5px solid #cbd5e1 !important;
-      }
-      .ticket-notch {
-        background: white !important;
-        border-color: #cbd5e1 !important;
-      }
+        linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 38.5%),
+        linear-gradient(235deg, rgba(254, 205, 211, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 42.5%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.25) 0%, transparent 65%);
     }
   </style>
 </head>
-<body class="modern-bg min-h-screen py-8 px-4 font-sans text-slate-700">
-  <div id="loading" class="text-center py-24">
-    <div class="inline-flex items-center gap-2.5 bg-white px-5 py-3 rounded-full shadow-md border border-sky-200 text-sm font-semibold text-sky-700">
-      <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping"></span>
-      Memuat data e-kwitansi...
-    </div>
-  </div>
+<body class="modern-bg min-h-screen font-sans text-slate-700">
 
-  <div id="receiptContainer" class="hidden max-w-lg mx-auto">
-    <div class="receipt-card bg-white rounded-[28px] shadow-[0_22px_55px_rgba(14,116,144,0.16)] border-2 border-sky-100 overflow-hidden">
-      
-      <!-- Kop Kwitansi -->
-      <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#1D4ED8] text-white pt-8 pb-12 px-6 text-center overflow-hidden">
+  <!-- Layar Kunci PIN (Logo Tengah Atas) -->
+  <div id="loginBox" class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white rounded-[28px] shadow-[0_20px_50px_rgba(14,116,144,0.14)] max-w-sm w-full border border-sky-100 overflow-hidden">
+      <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#2563EB] text-white pt-7 pb-10 px-6 text-center overflow-hidden">
         <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
-        <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-white/15 pointer-events-none"></div>
-
         <div class="relative z-10 flex flex-col items-center">
-          <div class="w-20 h-20 rounded-full bg-white p-1.5 shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden">
+          <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden p-1.5">
             <img src="Logo.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
               class="w-full h-full object-contain rounded-full" />
           </div>
-
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide leading-tight drop-shadow-sm">ATLAS HOMESTAY</h1>
-          
-          <div class="mt-2 space-y-1 text-xs sm:text-sm text-sky-50">
-            <p class="inline-flex items-center justify-center gap-1.5 font-medium">
-              <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2" />
-              </svg>
-              <span>JL. Blimbing VI/21 Pasekaran Batang</span>
-            </p>
-            <div>
-              <p class="inline-flex items-center justify-center gap-1.5 text-sky-100 font-medium">
-                <svg class="w-3.5 h-3.5 text-rose-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                <span>0856-4266-2044</span>
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-3.5 inline-flex items-center gap-2 bg-white text-sky-800 px-3.5 py-1 rounded-full shadow-md border border-sky-100">
-            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-            <span class="text-[11px] font-extrabold tracking-wider">E-KWITANSI</span>
-            <span class="text-slate-300">|</span>
-            <span id="noKwitansi" class="text-xs font-mono font-extrabold text-sky-700">#INV-000000</span>
-          </div>
+          <h1 class="text-lg font-extrabold tracking-wide">ADMIN ATLAS HOMESTAY</h1>
+          <p class="text-xs text-sky-100 mt-1">JL. Blimbing VI/21 Pasekaran Batang</p>
         </div>
-
         <div class="absolute -bottom-px left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
-          <svg class="relative block w-full h-8" viewBox="0 0 600 55" preserveAspectRatio="none">
-            <path d="M0,10 Q300,56 600,10 L600,55 L0,55 Z" fill="#FDA4AF" fill-opacity="0.9"></path>
-            <path d="M0,16 Q300,60 600,16 L600,55 L0,55 Z" fill="#FFFFFF"></path>
+          <svg class="relative block w-full h-6" viewBox="0 0 600 50" preserveAspectRatio="none">
+            <path d="M0,10 Q300,52 600,10 L600,50 L0,50 Z" fill="#FDA4AF" fill-opacity="0.8"></path>
+            <path d="M0,15 Q300,56 600,15 L600,50 L0,50 Z" fill="#FFFFFF"></path>
           </svg>
         </div>
       </div>
 
-      <!-- Detail Transaksi -->
-      <div class="relative px-6 pt-3 pb-5 space-y-4">
-        <!-- Stempel Digital Latar Belakang -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden pt-10">
-          <div id="stampRing" class="w-44 h-44 rounded-full border-[3px] border-dashed border-sky-300/75 flex flex-col items-center justify-center -rotate-12 select-none">
-            <span class="text-[10px] font-bold tracking-[0.2em] text-sky-400/80 uppercase">Atlas Homestay</span>
-            <span id="stampText" class="text-base font-extrabold tracking-widest text-sky-400/85 my-0.5">LUNAS</span>
-            <span class="text-[9px] font-semibold tracking-widest text-rose-400/85 uppercase">Official E-Kwitansi</span>
-          </div>
-        </div>
-
-        <!-- Baris Status Pembayaran -->
-        <div id="statusBox" class="relative z-10 flex justify-between items-center bg-sky-50/95 border-2 border-sky-200 rounded-2xl px-4 py-3 shadow-sm">
-          <span class="text-xs text-sky-900 uppercase tracking-wider font-extrabold">Status Pembayaran</span>
-          <span id="statusBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white shadow-sm">LUNAS</span>
-        </div>
-
-        <!-- Daftar Identitas Tamu & Menginap -->
-        <div class="relative z-10 divide-y divide-slate-200/85 border-y border-slate-200/85 text-sm bg-transparent">
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Nama Tamu</span>
-            <span id="namaTamu" class="font-bold text-slate-900 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">NIK / Identitas</span>
-            <span id="nikTamu" class="font-semibold text-slate-800 font-mono text-xs sm:text-sm text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">No. WhatsApp</span>
-            <span id="waTamu" class="font-semibold text-slate-800 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Alamat Domisili</span>
-            <span id="alamatTamu" class="font-semibold text-slate-800 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Tanggal Check-In</span>
-            <span id="tglCheckin" class="font-bold text-slate-800 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Pesanan Kamar</span>
-            <span id="tipeKamar" class="font-extrabold text-sky-700 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Durasi & Tarif</span>
-            <span id="rincianTarif" class="font-semibold text-slate-800 text-right">-</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 py-2.5 px-1">
-            <span class="text-slate-500 font-medium">Metode Bayar</span>
-            <span id="metodeBayar" class="font-bold text-slate-800 text-right">-</span>
-          </div>
-        </div>
+      <div class="p-6 text-center">
+        <p class="text-xs text-slate-500 mb-4 font-semibold uppercase tracking-wider">Masukkan PIN Resepsionis / Owner</p>
+        <input type="password" id="pinInput" maxlength="6" placeholder="••••"
+          class="w-full text-center text-2xl tracking-widest py-2.5 border-2 border-slate-200 rounded-xl bg-slate-50 focus:bg-white mb-4 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400" />
+        <button id="btnLogin"
+          class="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-3 rounded-xl shadow-md shadow-sky-500/25 transition">
+          Buka Dashboard
+        </button>
+        <a href="index.html" class="block mt-4 text-xs text-slate-500 hover:text-rose-500 font-medium underline transition">← Kembali ke Form Tamu</a>
       </div>
+    </div>
+  </div>
 
-      <!-- Garis Sobekan Tiket -->
-      <div class="relative flex items-center justify-between my-1">
-        <div class="ticket-notch w-5 h-5 rounded-full bg-[#eef4fb] border-r-2 border-slate-300 -ml-2.5"></div>
-        <div class="flex-1 border-t-2 border-dashed border-slate-300 mx-2"></div>
-        <div class="ticket-notch w-5 h-5 rounded-full bg-[#fceef0] border-l-2 border-slate-300 -mr-2.5"></div>
-      </div>
-
-      <!-- Total Pembayaran & Rincian DP -->
-      <div class="px-6 pt-3 pb-6 space-y-4">
-        <div class="bg-gradient-to-r from-sky-50 via-white to-rose-50/80 border-2 border-sky-200 rounded-2xl p-4 relative overflow-hidden space-y-2.5 shadow-sm">
-          <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-sky-500 to-rose-400"></div>
-          <div class="flex justify-between items-center pl-2">
-            <div>
-              <span id="labelTotalBayar" class="block text-xs text-sky-800 font-extrabold uppercase tracking-wide">Total Dibayarkan</span>
-              <span class="text-[11px] text-slate-500 font-medium">Sudah termasuk pajak & layanan</span>
-            </div>
-            <span id="totalBayar" class="text-xl sm:text-2xl font-extrabold text-sky-800">Rp 0</span>
-          </div>
-
-          <div id="boxRincianDp" class="hidden pl-2 pt-2.5 border-t-2 border-dashed border-sky-200 space-y-2 text-xs">
-            <div class="flex justify-between items-center text-slate-700">
-              <span class="font-semibold">Sudah Dibayar (DP)</span>
-              <span id="dpDibayar" class="font-extrabold text-sky-700 text-sm">Rp 0</span>
-            </div>
-            <div class="flex justify-between items-center bg-rose-100 border border-rose-300 text-rose-800 px-3 py-2 rounded-xl font-extrabold">
-              <span>Sisa Pelunasan</span>
-              <span id="sisaTagihan" class="text-sm">Rp 0</span>
-            </div>
-          </div>
+  <!-- Dashboard Utama -->
+  <div id="dashboard" class="hidden max-w-7xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+    <!-- Header Dashboard (Logo Tengah Atas) -->
+    <div class="relative bg-gradient-to-br from-[#38BDF8] via-[#0284C7] to-[#2563EB] text-white rounded-[26px] p-6 sm:p-8 shadow-lg shadow-sky-900/15 overflow-hidden border border-sky-400/30 text-center">
+      <div class="absolute inset-0 header-glass-overlay pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Logo Tengah Atas -->
+        <div class="w-20 h-20 rounded-full bg-white shadow-lg ring-4 ring-white/25 mb-3 flex items-center justify-center overflow-hidden p-1.5">
+          <img src="Logo.png" alt="Logo Atlas Homestay" onerror="this.parentElement.style.display='none'"
+            class="w-full h-full object-contain rounded-full" />
         </div>
 
-        <p class="text-center text-xs text-slate-500 leading-relaxed pt-1 border-t border-slate-100">
-          Terima kasih telah menginap di <strong class="text-slate-700">Atlas Homestay Batang</strong>.<br/>
-          Simpan bukti pembayaran elektronik ini sebagai tanda terima yang sah.
-        </p>
+        <span class="inline-flex items-center gap-1.5 bg-white/20 border border-white/30 px-3.5 py-0.5 rounded-full text-[11px] font-semibold mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-300"></span>
+          Panel Resepsionis & Owner
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">Rekap Tamu & E-Kwitansi</h1>
+        <p class="text-xs text-sky-50 mt-1">Atlas Homestay • JL. Blimbing VI/21 Pasekaran Batang • 0856-4266-2044</p>
+
+        <div class="mt-4 flex flex-wrap justify-center gap-2.5">
+          <a href="index.html" class="bg-white text-sky-700 hover:bg-sky-50 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+            + Input Tamu Baru
+          </a>
+          <button id="btnExport" class="bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+            Download Laporan Excel
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Tombol Aksi -->
-    <div class="no-print mt-5 grid grid-cols-2 gap-3">
-      <button onclick="window.print()"
-        class="bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <polyline points="6 9 6 2 18 2 18 9"></polyline>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-          <rect x="6" y="14" width="12" height="8"></rect>
-        </svg>
-        Cetak / PDF
-      </button>
-      <a id="btnWa" target="_blank"
-        class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md shadow-sky-500/25 transition flex items-center justify-center gap-2">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        Kirim WhatsApp
-      </a>
+    <!-- Kartu Ringkasan -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-sky-500"></div>
+        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Transaksi Tamu</p>
+        <p id="statTamu" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+        <p class="text-xs text-slate-400 mt-0.5">Seluruh riwayat check-in</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-sky-200/90 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-600"></div>
+        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Uang Masuk (Lunas + DP)</p>
+        <p id="statOmzet" class="text-2xl font-extrabold text-sky-700 mt-1">Rp 0</p>
+        <p class="text-xs text-slate-400 mt-0.5">Total dana yang sudah diterima</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-rose-200/90 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
+        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Belum Lunas / Sisa DP</p>
+        <p id="statPending" class="text-2xl font-extrabold text-rose-600 mt-1">0 Tamu</p>
+        <p id="statSisaPiutang" class="text-xs text-rose-600 font-semibold mt-0.5">Sisa tagihan: Rp 0</p>
+      </div>
     </div>
-    <div class="no-print text-center mt-4">
-      <a href="index.html" class="text-sm text-sky-700 hover:text-rose-500 font-semibold underline transition">← Kembali ke Halaman Registrasi</a>
+
+    <!-- Tabel Data Tegas & Terstruktur -->
+    <div class="bg-white rounded-2xl shadow-md shadow-slate-200/60 border border-slate-200 overflow-hidden">
+      <div class="p-4 sm:px-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-800">Daftar Transaksi Menginap</h2>
+        </div>
+        <div class="relative w-full sm:w-80">
+          <input type="text" id="searchInput" placeholder="Cari nama tamu atau no. kwitansi..."
+            class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gradient-to-r from-sky-50 to-blue-50/70 border-b-2 border-sky-200 text-[11px] font-extrabold uppercase text-sky-900 tracking-wider">
+              <th class="py-3.5 px-4 whitespace-nowrap border-r border-slate-200/60">No. Inv</th>
+              <th class="py-3.5 px-4 min-w-[180px] border-r border-slate-200/60">Nama Tamu</th>
+              <th class="py-3.5 px-4 whitespace-nowrap border-r border-slate-200/60">Check-In</th>
+              <th class="py-3.5 px-4 min-w-[150px] border-r border-slate-200/60">Pesanan</th>
+              <th class="py-3.5 px-4 min-w-[210px] border-r border-slate-200/60">Tagihan & Pembayaran</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-center border-r border-slate-200/60">Status</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-200">
+            <tr><td colspan="7" class="p-8 text-center text-slate-400 font-medium">Memuat data transaksi...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const PIN_ADMIN = "1234";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCu6KwNg7bY192Hhby7-7ERH7JVHmToUjo",
@@ -244,80 +171,328 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    let allDocs = [];
 
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
-
-    async function loadReceipt() {
-      if (!id) {
-        document.getElementById("loading").textContent = "ID Kwitansi tidak ditemukan.";
-        return;
+    function cekLogin() {
+      if (document.getElementById("pinInput").value === PIN_ADMIN) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        mulaiPantauData();
+      } else {
+        alert("PIN salah!");
       }
-
-      const snap = await getDoc(doc(db, "registrasi_tamu", id));
-      if (!snap.exists()) {
-        document.getElementById("loading").textContent = "Data kwitansi tidak ditemukan di database.";
-        return;
-      }
-
-      const d = snap.data();
-      const isLunas = d.statusBayar === "LUNAS";
-      const sudahBayar = isLunas ? d.totalBiaya : (d.jumlahDibayar ?? 0);
-      const sisaBayar = isLunas ? 0 : (d.sisaBayar ?? Math.max(0, d.totalBiaya - sudahBayar));
-
-      document.getElementById("noKwitansi").textContent = `#${d.noKwitansi}`;
-      document.getElementById("namaTamu").textContent = d.nama;
-      document.getElementById("nikTamu").textContent = d.nik;
-      document.getElementById("waTamu").textContent = d.telepon;
-      document.getElementById("alamatTamu").textContent = d.alamat;
-      document.getElementById("tglCheckin").textContent = d.checkin;
-      document.getElementById("tipeKamar").textContent = d.tipeKamar;
-      document.getElementById("rincianTarif").textContent = `${d.malam} hari x Rp ${d.hargaPerMalam.toLocaleString("id-ID")}`;
-      document.getElementById("metodeBayar").textContent = d.metodeBayar;
-      document.getElementById("totalBayar").textContent = `Rp ${d.totalBiaya.toLocaleString("id-ID")}`;
-
-      const statusBox = document.getElementById("statusBox");
-      const badge = document.getElementById("statusBadge");
-      const stampText = document.getElementById("stampText");
-      const stampRing = document.getElementById("stampRing");
-
-      badge.textContent = d.statusBayar;
-      stampText.textContent = isLunas ? "LUNAS" : "BELUM LUNAS";
-
-      let infoWaDp = "";
-      if (!isLunas) {
-        document.getElementById("labelTotalBayar").textContent = "Total Tagihan";
-        document.getElementById("boxRincianDp").classList.remove("hidden");
-        document.getElementById("dpDibayar").textContent = `Rp ${sudahBayar.toLocaleString("id-ID")}`;
-        document.getElementById("sisaTagihan").textContent = `Rp ${sisaBayar.toLocaleString("id-ID")}`;
-
-        statusBox.className = "relative z-10 flex justify-between items-center bg-rose-50/95 border-2 border-rose-200 rounded-2xl px-4 py-3 shadow-sm";
-        badge.className = "px-3.5 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-sm";
-        stampRing.className = "w-44 h-44 rounded-full border-[3px] border-dashed border-rose-300/80 flex flex-col items-center justify-center -rotate-12 select-none";
-        stampText.className = "text-sm font-extrabold tracking-widest text-rose-400/90 my-0.5";
-
-        infoWaDp = `Sudah Dibayar (DP): Rp ${sudahBayar.toLocaleString("id-ID")}\n` +
-                   `Sisa Pelunasan: *Rp ${sisaBayar.toLocaleString("id-ID")}*\n`;
-      }
-
-      let hp = d.telepon.replace(/\D/g, "");
-      if (hp.startsWith("0")) hp = "62" + hp.slice(1);
-      const pesan = encodeURIComponent(
-        `Halo Kak *${d.nama}*,\nBerikut E-Kwitansi menginap di *Atlas Homestay Batang*:\n\n` +
-        `No. Kwitansi: *${d.noKwitansi}*\n` +
-        `Check-In: ${d.checkin} (${d.malam} hari)\n` +
-        `Pesanan: ${d.tipeKamar}\n` +
-        `Total Tagihan: *Rp ${d.totalBiaya.toLocaleString("id-ID")}* (${d.statusBayar})\n` +
-        infoWaDp + `\n` +
-        `Link E-Kwitansi Digital: ${window.location.href}\nTerima kasih!`
-      );
-      document.getElementById("btnWa").href = `https://wa.me/${hp}?text=${pesan}`;
-
-      document.getElementById("loading").classList.add("hidden");
-      document.getElementById("receiptContainer").classList.remove("hidden");
     }
 
-    loadReceipt();
+    document.getElementById("btnLogin").addEventListener("click", cekLogin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") cekLogin();
+    });
+
+    function renderTabel(filterText = "") {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      const keyword = filterText.toLowerCase().trim();
+
+      const filtered = allDocs.filter(item =>
+        item.data.nama.toLowerCase().includes(keyword) ||
+        item.data.noKwitansi.toLowerCase().includes(keyword)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400 font-medium">Tidak ada data tamu yang cocok.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(({ id, data: d }) => {
+        const isLunas = d.statusBayar === "LUNAS";
+        const sudahBayar = isLunas ? d.totalBiaya : (d.jumlahDibayar ?? 0);
+        const sisaBayar = isLunas ? 0 : (d.sisaBayar ?? Math.max(0, d.totalBiaya - sudahBayar));
+
+        const infoBayarHtml = isLunas
+          ? `<div class="space-y-1">
+               <div class="font-extrabold text-slate-800 text-sm">Rp ${d.totalBiaya.toLocaleString("id-ID")}</div>
+               <span class="inline-block text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">${d.metodeBayar}</span>
+             </div>`
+          : `<div class="space-y-1.5">
+               <div class="flex items-center justify-between gap-2">
+                 <span class="text-[11px] font-semibold text-slate-500">Total:</span>
+                 <span class="font-extrabold text-slate-800 text-sm">Rp ${d.totalBiaya.toLocaleString("id-ID")}</span>
+               </div>
+               <div class="bg-rose-50/90 border border-rose-200 rounded-lg px-2.5 py-1.5 space-y-0.5 text-[11px]">
+                 <div class="flex justify-between gap-3 text-sky-800 font-semibold">
+                   <span>DP Masuk:</span>
+                   <span>Rp ${sudahBayar.toLocaleString("id-ID")}</span>
+                 </div>
+                 <div class="flex justify-between gap-3 text-rose-700 font-extrabold border-t border-rose-200/80 pt-0.5">
+                   <span>Sisa:</span>
+                   <span>Rp ${sisaBayar.toLocaleString("id-ID")}</span>
+                 </div>
+               </div>
+             </div>`;
+
+        const statusBadgeHtml = isLunas
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-300 whitespace-nowrap">
+               <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
+               LUNAS
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 whitespace-nowrap">
+               <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+               BELUM LUNAS (DP)
+             </span>`;
+
+        const tr = document.createElement("tr");
+        tr.className = `${isLunas ? "bg-white hover:bg-sky-50/40" : "bg-rose-50/20 hover:bg-rose-50/40"} transition align-middle`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 whitespace-nowrap border-r border-slate-100">
+            <span class="inline-block font-mono text-xs font-extrabold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg">
+              ${d.noKwitansi}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-100">
+            <div class="font-bold text-slate-800">${d.nama}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${d.telepon} • ${d.alamat}</div>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap border-r border-slate-100">
+            <div class="font-semibold text-slate-800">${d.checkin}</div>
+            <span class="inline-block mt-0.5 text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">${d.malam} hari</span>
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-100">
+            <span class="font-bold text-slate-700">${d.tipeKamar}</span>
+          </td>
+          <td class="py-3.5 px-4 border-r border-slate-100">
+            ${infoBayarHtml}
+          </td>
+          <td class="py-3.5 px-4 text-center whitespace-nowrap border-r border-slate-100">
+            ${statusBadgeHtml}
+          </td>
+          <td class="py-3.5 px-4 text-center whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <a href="kwitansi.html?id=${id}" target="_blank"
+                class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+                Kwitansi
+              </a>
+              ${!isLunas ? `<button data-lunas="${id}" data-total="${d.totalBiaya}" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">Lunaskan</button>` : ""}
+              <button data-hapus="${id}"
+                class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+                Hapus
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll("[data-lunas]").forEach(btn => {
+        btn.onclick = async () => {
+          const totalTagihan = parseInt(btn.dataset.total, 10);
+          if (confirm("Tandai transaksi ini sudah LUNAS penuh?")) {
+            await updateDoc(doc(db, "registrasi_tamu", btn.dataset.lunas), {
+              statusBayar: "LUNAS",
+              jumlahDibayar: totalTagihan,
+              sisaBayar: 0
+            });
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-hapus]").forEach(btn => {
+        btn.onclick = async () => {
+          if (confirm("Hapus data tamu ini secara permanen?")) {
+            await deleteDoc(doc(db, "registrasi_tamu", btn.dataset.hapus));
+          }
+        };
+      });
+    }
+
+    function mulaiPantauData() {
+      const q = query(collection(db, "registrasi_tamu"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        allDocs = [];
+        let uangMasuk = 0;
+        let pendingCount = 0;
+        let totalSisaPiutang = 0;
+
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          allDocs.push({ id: docSnap.id, data: d });
+
+          const isLunas = d.statusBayar === "LUNAS";
+          const sudahBayar = isLunas ? d.totalBiaya : (d.jumlahDibayar ?? 0);
+          const sisaBayar = isLunas ? 0 : (d.sisaBayar ?? Math.max(0, d.totalBiaya - sudahBayar));
+
+          uangMasuk += sudahBayar;
+          if (!isLunas) {
+            pendingCount++;
+            totalSisaPiutang += sisaBayar;
+          }
+        });
+
+        document.getElementById("statTamu").textContent = snapshot.size;
+        document.getElementById("statOmzet").textContent = `Rp ${uangMasuk.toLocaleString("id-ID")}`;
+        document.getElementById("statPending").textContent = `${pendingCount} Tamu`;
+        document.getElementById("statSisaPiutang").textContent = `Sisa tagihan: Rp ${totalSisaPiutang.toLocaleString("id-ID")}`;
+
+        renderTabel(document.getElementById("searchInput").value);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      renderTabel(e.target.value);
+    });
+
+    // Export Laporan Excel (.xls) Rapi, Lebar Kolom Pas, Angka Asli & Siap Cetak
+    document.getElementById("btnExport").addEventListener("click", () => {
+      let totalBiayaAll = 0;
+      let totalMasukAll = 0;
+      let totalSisaAll = 0;
+      let lunasCount = 0;
+      let dpCount = 0;
+
+      const rowsHtml = allDocs.map(({ data: r }, idx) => {
+        const isLunas = r.statusBayar === "LUNAS";
+        const sudahBayar = isLunas ? Number(r.totalBiaya || 0) : Number(r.jumlahDibayar ?? 0);
+        const totalBiaya = Number(r.totalBiaya || 0);
+        const sisaBayar = isLunas ? 0 : Number(r.sisaBayar ?? Math.max(0, totalBiaya - sudahBayar));
+
+        totalBiayaAll += totalBiaya;
+        totalMasukAll += sudahBayar;
+        totalSisaAll += sisaBayar;
+        if (isLunas) lunasCount++; else dpCount++;
+
+        const bgRow = idx % 2 === 0 ? "#ffffff" : "#f1f5f9";
+        const statusBg = isLunas ? "#e0f2fe" : "#ffe4e6";
+        const statusColor = isLunas ? "#0369a1" : "#be123c";
+
+        return `
+          <tr style="background-color:${bgRow}; height:26pt; vertical-align:middle;">
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 6px; text-align:center;">${idx + 1}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center; font-weight:bold; color:#0369a1; mso-number-format:'\\@';">${r.noKwitansi || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; font-weight:bold; color:#1e293b;">${r.nama || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center; mso-number-format:'\\@';">${r.nik || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center; mso-number-format:'\\@';">${r.telepon || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px;">${r.alamat || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center; mso-number-format:'\\@';">${r.checkin || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 6px; text-align:center;">${r.malam || 0} hari</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px;">${r.tipeKamar || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:right; mso-number-format:'\\#\\,\\#\\#0';">${totalBiaya}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:right; color:#0369a1; font-weight:bold; mso-number-format:'\\#\\,\\#\\#0';">${sudahBayar}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:right; color:${sisaBayar > 0 ? '#be123c' : '#64748b'}; font-weight:${sisaBayar > 0 ? 'bold' : 'normal'}; mso-number-format:'\\#\\,\\#\\#0';">${sisaBayar}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center;">${r.metodeBayar || "-"}</td>
+            <td style="border:0.5pt solid #cbd5e1; padding:5px 8px; text-align:center; background-color:${statusBg}; color:${statusColor}; font-weight:bold;">${r.statusBayar || "-"}</td>
+          </tr>`;
+      }).join("");
+
+      const tglCetak = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Rekap Tamu</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                    <x:Print>
+                      <x:ValidPrinterInfo/>
+                      <x:PaperSizeIndex>9</x:PaperSizeIndex>
+                      <x:HorizontalResolution>600</x:HorizontalResolution>
+                      <x:VerticalResolution>600</x:VerticalResolution>
+                      <x:Orientation>Landscape</x:Orientation>
+                    </x:Print>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; font-size: 10.5pt; color: #1e293b; }
+            table { border-collapse: collapse; }
+            th, td { vertical-align: middle; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <colgroup>
+              <col style="width:38px;" />   <!-- No -->
+              <col style="width:115px;" />  <!-- No Kwitansi -->
+              <col style="width:165px;" />  <!-- Nama Tamu -->
+              <col style="width:140px;" />  <!-- NIK -->
+              <col style="width:120px;" />  <!-- WhatsApp -->
+              <col style="width:185px;" />  <!-- Alamat -->
+              <col style="width:100px;" />  <!-- Check-In -->
+              <col style="width:80px;" />   <!-- Lama Inap -->
+              <col style="width:155px;" />  <!-- Pesanan -->
+              <col style="width:115px;" />  <!-- Total Biaya -->
+              <col style="width:115px;" />  <!-- Sudah Dibayar -->
+              <col style="width:115px;" />  <!-- Sisa Tagihan -->
+              <col style="width:110px;" />  <!-- Metode -->
+              <col style="width:130px;" />  <!-- Status -->
+            </colgroup>
+
+            <!-- Kop Judul -->
+            <tr style="height:28pt;">
+              <td colspan="14" style="font-size:15pt; font-weight:bold; color:#0284c7; text-align:center;">LAPORAN TRANSAKSI TAMU - ATLAS HOMESTAY BATANG</td>
+            </tr>
+            <tr style="height:18pt;">
+              <td colspan="14" style="font-size:10pt; color:#475569; text-align:center;">JL. Blimbing VI/21 Pasekaran Batang  •  WA: 0856-4266-2044  •  Tanggal Cetak: ${tglCetak}</td>
+            </tr>
+            <tr style="height:10pt;"><td colspan="14"></td></tr>
+
+            <!-- Ringkasan Singkat -->
+            <tr style="height:22pt;">
+              <td colspan="3" style="background-color:#f0f9ff; border:0.5pt solid #7dd3fc; font-weight:bold; color:#0c4a6e; text-align:center;">Total Transaksi: ${allDocs.length} (${lunasCount} Lunas, ${dpCount} DP)</td>
+              <td colspan="1"></td>
+              <td colspan="5" style="background-color:#e0f2fe; border:0.5pt solid #38bdf8; font-weight:bold; color:#0369a1; text-align:center;">Total Uang Masuk: Rp ${totalMasukAll.toLocaleString("id-ID")}</td>
+              <td colspan="1"></td>
+              <td colspan="4" style="background-color:#ffe4e6; border:0.5pt solid #fda4af; font-weight:bold; color:#be123c; text-align:center;">Total Sisa Tagihan: Rp ${totalSisaAll.toLocaleString("id-ID")}</td>
+            </tr>
+            <tr style="height:10pt;"><td colspan="14"></td></tr>
+
+            <!-- Header Tabel -->
+            <tr style="background-color:#0284c7; color:#ffffff; font-weight:bold; text-align:center; height:28pt;">
+              <th style="border:1pt solid #0369a1; padding:6px;">No</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">No. Kwitansi</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Nama Tamu</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">NIK</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">WhatsApp</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Alamat</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Check-In</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Lama</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Pesanan</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Total Biaya (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Sudah Dibayar (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Sisa Tagihan (Rp)</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Metode</th>
+              <th style="border:1pt solid #0369a1; padding:6px;">Status</th>
+            </tr>
+
+            <!-- Isi Data -->
+            ${rowsHtml}
+
+            <!-- Baris Total Bawah -->
+            <tr style="background-color:#e0f2fe; font-weight:bold; height:26pt;">
+              <td colspan="9" style="border:1pt solid #0284c7; padding:6px 10px; text-align:right; color:#0c4a6e;">TOTAL KESELURUHAN (${allDocs.length} Transaksi)</td>
+              <td style="border:1pt solid #0284c7; padding:6px 8px; text-align:right; color:#0c4a6e; mso-number-format:'\\#\\,\\#\\#0';">${totalBiayaAll}</td>
+              <td style="border:1pt solid #0284c7; padding:6px 8px; text-align:right; color:#0369a1; mso-number-format:'\\#\\,\\#\\#0';">${totalMasukAll}</td>
+              <td style="border:1pt solid #0284c7; padding:6px 8px; text-align:right; color:#be123c; mso-number-format:'\\#\\,\\#\\#0';">${totalSisaAll}</td>
+              <td colspan="2" style="border:1pt solid #0284c7; padding:6px;"></td>
+            </tr>
+          </table>
+        </body>
+        </html>`;
+
+      const blob = new Blob(["\ufeff", tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_Atlas_Homestay_${new Date().toISOString().slice(0,10)}.xls`;
+      a.click();
+    });
   </script>
 </body>
 </html>
